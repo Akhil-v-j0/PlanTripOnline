@@ -159,7 +159,7 @@ export default function PromoCodesList() {
           borderRadius:8, padding:'5px 12px', cursor:'pointer', fontSize:'.78rem', fontWeight:700 }}>Retry</button>
       </div>}
 
-      
+      {/* Toolbar */}
       <div style={{ display:'flex', gap:12, flexWrap:'wrap', alignItems:'center' }}>
         <input value={search} onChange={e => setSearch(e.target.value)}
           placeholder="🔍 Search codes…"
@@ -172,7 +172,7 @@ export default function PromoCodesList() {
         }}>+ New Promo Code</button>
       </div>
 
-      
+      {/* Add/Edit form card */}
       {(showAdd || editing) && (
         <div style={{ background:'#fff', borderRadius:20, padding:'24px', boxShadow:'0 4px 20px rgba(0,0,0,.08)' }}>
           <h3 style={{ fontSize:'1rem', fontWeight:800, color:'#0f172a', margin:'0 0 18px' }}>
@@ -188,7 +188,7 @@ export default function PromoCodesList() {
         </div>
       )}
 
-      
+      {/* Table */}
       <div style={{ background:'#fff', borderRadius:20, boxShadow:'0 2px 12px rgba(0,0,0,.06)', overflow:'hidden' }}>
         <div style={{ padding:'18px 24px', borderBottom:'1px solid #f1f5f9' }}>
           <h3 style={{ fontSize:'1rem', fontWeight:800, color:'#0f172a', margin:0 }}>

@@ -1,12 +1,12 @@
+// Legacy constants.js - now loads from new organized structure
+// This file is kept for backward compatibility
 
-
-
-
+// Load global constants
 document.write('<script src="constants/global.js"></script>');
 document.write('<script src="constants/packages.js"></script>');
 
-
-
+// Note: This is a temporary bridge file
+// Pages should be updated to load constants/global.js and constants/packages.js directly
 
 const gallery = images.gallery;
 

@@ -1,6 +1,6 @@
 import { useAdminApi } from '../../hooks/useAdminApi';
 
-
+/* ── Gradient KPI Card ───────────────────────────────────────────────────── */
 function KpiCard({ label, value, sub, icon, grad, loading }) {
   return (
     <div style={{
@@ -8,7 +8,7 @@ function KpiCard({ label, value, sub, icon, grad, loading }) {
       background: grad, boxShadow: '0 8px 32px rgba(0,0,0,.12)',
       display: 'flex', flexDirection: 'column', gap: 10, minHeight: 130,
     }}>
-      
+      {/* Background decoration */}
       <div style={{
         position: 'absolute', right: -16, top: -16, width: 90, height: 90,
         borderRadius: '50%', background: 'rgba(255,255,255,.1)',
@@ -41,7 +41,7 @@ function KpiCard({ label, value, sub, icon, grad, loading }) {
   );
 }
 
-
+/* ── Status Badge ────────────────────────────────────────────────────────── */
 function StatusBadge({ status }) {
   const map = {
     confirmed: ['#dcfce7','#16a34a'], pending: ['#fef9c3','#ca8a04'],
@@ -58,7 +58,7 @@ function StatusBadge({ status }) {
   );
 }
 
-
+/* ── Sparkline Bar Chart ─────────────────────────────────────────────────── */
 function BarChart({ labels = [], data = [] }) {
   const max = Math.max(...data, 1);
   const barColors = ['#f97316','#fb923c','#fdba74','#f97316','#fb923c','#fdba74','#f97316'];
@@ -81,7 +81,7 @@ function BarChart({ labels = [], data = [] }) {
   );
 }
 
-
+/* ── Quick Stat Row ──────────────────────────────────────────────────────── */
 function QuickStat({ icon, label, value, loading }) {
   return (
     <div style={{
@@ -104,7 +104,7 @@ function QuickStat({ icon, label, value, loading }) {
   );
 }
 
-
+/* ── Main Overview ───────────────────────────────────────────────────────── */
 export default function AdminOverview() {
   const { data, loading, error, refetch } = useAdminApi('/api/admin/dashboard/stats');
   const name = localStorage.getItem('userName') || 'Admin';
@@ -118,7 +118,7 @@ export default function AdminOverview() {
         @keyframes adm-slide-up { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
       `}</style>
 
-      
+      {/* Error */}
       {error && (
         <div style={{
           background: '#fee2e2', border: '1px solid #fca5a5', borderRadius: 16,
@@ -133,14 +133,14 @@ export default function AdminOverview() {
         </div>
       )}
 
-      
+      {/* ── Hero Banner ── */}
       <div style={{
         borderRadius: 24, overflow: 'hidden',
         background: 'linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0c1a3a 100%)',
         padding: '32px 36px', position: 'relative',
         boxShadow: '0 12px 40px rgba(15,23,42,.25)',
       }}>
-        
+        {/* Decoration circles */}
         {[
           { w:220, h:220, top:-80, right:-40, op:.06 },
           { w:140, h:140, top:20, right:140, op:.04 },
@@ -191,7 +191,7 @@ export default function AdminOverview() {
         </div>
       </div>
 
-      
+      {/* ── KPI Cards ── */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(200px,1fr))', gap: 16 }}>
         <KpiCard label="Total Users"     loading={loading} value={data?.total_users ?? '—'}
           sub="Registered accounts" icon="👥" grad="linear-gradient(135deg,#2563eb,#3b82f6)" />
@@ -206,9 +206,9 @@ export default function AdminOverview() {
           sub="Needs response" icon="📨" grad="linear-gradient(135deg,#dc2626,#ef4444)" />
       </div>
 
-      
+      {/* ── Chart + Stats ── */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: 20 }}>
-        
+        {/* Revenue Chart */}
         <div style={{
           background: '#fff', borderRadius: 20, padding: '26px 28px',
           boxShadow: '0 2px 20px rgba(0,0,0,.06)',
@@ -232,7 +232,7 @@ export default function AdminOverview() {
           }
         </div>
 
-        
+        {/* Quick Stats */}
         <div style={{
           background: '#fff', borderRadius: 20, padding: '24px 24px',
           boxShadow: '0 2px 20px rgba(0,0,0,.06)',
@@ -255,7 +255,7 @@ export default function AdminOverview() {
         </div>
       </div>
 
-      
+      {/* ── Recent Bookings ── */}
       <div style={{
         background: '#fff', borderRadius: 20,
         boxShadow: '0 2px 20px rgba(0,0,0,.06)', overflow: 'hidden',
@@ -326,7 +326,7 @@ export default function AdminOverview() {
         </div>
       </div>
 
-      
+      {/* ── Recent Activity ── */}
       {(loading || (data?.recent_activity?.length > 0)) && (
         <div style={{ background:'#fff', borderRadius:20, padding:'24px 26px', boxShadow:'0 2px 20px rgba(0,0,0,.06)' }}>
           <h3 style={{ fontSize:'1rem', fontWeight:800, color:'#0f172a', margin:'0 0 18px' }}>Recent Activity</h3>

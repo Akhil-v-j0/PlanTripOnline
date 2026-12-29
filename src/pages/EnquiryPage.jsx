@@ -39,9 +39,9 @@ export default function EnquiryPage() {
         <title>Travel Enquiry - PlantripOnline</title>
       </Helmet>
 
-      
+      {/* Embedded Styles */}
       <style>{`
-        
+        /* Back Button */
         .enquiry-page .back-button {
             position: fixed;
             top: 20px;
@@ -75,7 +75,7 @@ export default function EnquiryPage() {
             position: relative;
         }
 
-        
+        /* Homepage Background Integration */
         .enquiry-page .homepage-background {
             position: fixed;
             top: 0;
@@ -490,7 +490,7 @@ export default function EnquiryPage() {
         }
       `}</style>
 
-      
+      {/* ── SUCCESS SCREEN ── */}
       {submitted && (
         <div style={{ position:'fixed', inset:0, zIndex:2000, background:'linear-gradient(135deg,#0f172a,#1e293b)',
           display:'flex', alignItems:'center', justifyContent:'center', flexDirection:'column',
@@ -516,7 +516,7 @@ export default function EnquiryPage() {
         </div>
       )}
 
-      
+      {/* Back Button */}
       <button onClick={() => navigate(-1)} className="back-button" title="Go Back">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <line x1="19" y1="12" x2="5" y2="12"></line>
@@ -524,7 +524,7 @@ export default function EnquiryPage() {
         </svg>
       </button>
       
-      
+      {/* Homepage Background */}
       <div className="homepage-background"></div>
       
       <div className="enquiry-container">
@@ -574,7 +574,7 @@ export default function EnquiryPage() {
 
             <form id="travelEnquiryForm" onSubmit={handleSubmit}>
               
-              
+              {/* Personal Information */}
               <div className="form-section">
                 <div className="section-title">
                   <div className="section-icon">👤</div>
@@ -641,7 +641,7 @@ export default function EnquiryPage() {
                 </div>
               </div>
 
-              
+              {/* Travel Preferences */}
               <div className="form-section">
                 <div className="section-title">
                   <div className="section-icon">🗺️</div>
@@ -717,7 +717,7 @@ export default function EnquiryPage() {
                 </div>
               </div>
 
-              
+              {/* Message */}
               <div className="form-section">
                 <div className="form-group full-width">
                   <label htmlFor="message">Additional Details or Requirements</label>

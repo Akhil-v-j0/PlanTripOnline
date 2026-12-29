@@ -47,7 +47,7 @@ export default function LoginPage() {
     setError('');
     setLoading(true);
 
-    
+    // Map 'admin' shorthand to the real admin email
     const emailToSend = formData.login_id === 'admin'
       ? 'admin@plantriponline.com'
       : formData.login_id;
@@ -69,7 +69,7 @@ export default function LoginPage() {
           localStorage.setItem('userEmail',  data.user?.email || formData.login_id);
           saveUserProfile(data.user || {}, formData.login_id);
 
-          
+          // Redirect back to intended page (e.g. /book-trip) or dashboard based on role
           const from = location.state?.from;
           if (from?.pathname) {
             navigate(`${from.pathname}${from.search || ''}`, { state: from.state, replace: true });
@@ -95,9 +95,9 @@ export default function LoginPage() {
         <title>Login - PlantripOnline</title>
       </Helmet>
 
-      
+      {/* Embedded Styles */}
       <style>{`
-        
+        /* Back Button */
         .login-page .back-button {
             position: fixed;
             top: 20px;
@@ -131,7 +131,7 @@ export default function LoginPage() {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
         }
 
-        
+        /* Homepage Background Integration */
         .login-page .homepage-background {
             position: fixed;
             top: 0;
@@ -519,12 +519,12 @@ export default function LoginPage() {
         }
       `}</style>
 
-      
+      {/* Back Button */}
       <Link to="/" className="back-button">
         ← Back to Homepage
       </Link>
       
-      
+      {/* Homepage Background */}
       <div className="homepage-background"></div>
       
       <div className="login-container">

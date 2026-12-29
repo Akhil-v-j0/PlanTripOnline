@@ -1,4 +1,4 @@
-
+/* Country Page Styles */
 .country-page .hero {
   min-height: 80vh;
 }
@@ -29,7 +29,7 @@
   color: white;
 }
 
-
+/* Authentication Pages */
 .auth-page .hero, .enquiry-page .hero {
   min-height: 50vh;
 }

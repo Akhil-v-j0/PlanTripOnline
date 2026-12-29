@@ -477,7 +477,7 @@ export default function Destinations() {
         }
       `}</style>
 
-      
+      {/* Hero Section */}
       <div className="dest-hero">
         <div className="dest-hero-bg" style={{ backgroundImage: `url(${data.heroImage})` }}></div>
         <div className="dest-hero-overlay"></div>
@@ -508,7 +508,7 @@ export default function Destinations() {
         </div>
       </div>
 
-      
+      {/* Search Bar */}
       <div className="dest-search-bar">
         <div className="dest-search-inner">
           <span className="dest-search-icon">🔍</span>
@@ -529,7 +529,7 @@ export default function Destinations() {
         </div>
       </div>
 
-      
+      {/* Grid */}
       <div className="dest-grid-section">
         {filteredDestinations.length > 0 ? (
           <div className="dest-grid">

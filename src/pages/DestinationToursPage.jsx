@@ -12,12 +12,12 @@ export default function DestinationToursPage() {
   const countryData = getCountryData(countrySlug);
   const allTours = countryData?.dayTours || [];
 
-  
+  // Filter tours by destination name (match location field)
   const destTours = allTours.filter(
     t => t.location?.toLowerCase() === destination?.toLowerCase()
   );
 
-  
+  // Fallback: show all tours if none match specifically
   const tours = destTours.length > 0 ? destTours : allTours;
   const isFiltered = destTours.length > 0;
 
@@ -43,7 +43,7 @@ export default function DestinationToursPage() {
         <title>{destination} Tours – {country} | PlantripOnline</title>
       </Helmet>
 
-      
+      {/* Top Nav */}
       <div style={{
         background: 'white', borderBottom: '1px solid #e2e8f0',
         padding: '14px 40px', display: 'flex', alignItems: 'center', gap: 12,
@@ -59,7 +59,7 @@ export default function DestinationToursPage() {
         <span style={{ color: '#1e293b', fontWeight: 700 }}>{destination}</span>
       </div>
 
-      
+      {/* Hero */}
       <div style={{
         position: 'relative', height: 260, overflow: 'hidden',
         display: 'flex', alignItems: 'center', justifyContent: 'center'
@@ -89,10 +89,10 @@ export default function DestinationToursPage() {
         </div>
       </div>
 
-      
+      {/* Main Content */}
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '36px 20px' }}>
 
-        
+        {/* Section heading */}
         <div style={{ marginBottom: 28 }}>
           <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#1e293b', margin: 0 }}>
             {isFiltered ? `Tours in ${destination}` : `All ${country} Tours`}
@@ -144,7 +144,7 @@ export default function DestinationToursPage() {
                   e.currentTarget.style.transform = 'translateY(0)';
                   e.currentTarget.style.boxShadow = '0 2px 14px rgba(0,0,0,0.07)';
                 }}>
-                
+                {/* Image */}
                 <div style={{ position: 'relative', height: 200, overflow: 'hidden' }}>
                   <img
                     src={tour.image} alt={tour.title}
@@ -174,7 +174,7 @@ export default function DestinationToursPage() {
                   }}>{tour.duration}</div>
                 </div>
 
-                
+                {/* Body */}
                 <div style={{ padding: '18px 20px 20px', display: 'flex', flexDirection: 'column', flex: 1 }}>
                   <div style={{ fontSize: '0.75rem', color: '#94a3b8', fontWeight: 600, marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                     📍 {tour.location}
@@ -186,7 +186,7 @@ export default function DestinationToursPage() {
                     {tour.description}
                   </p>
 
-                  
+                  {/* Features */}
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 16 }}>
                     {tour.features?.map((f, i) => (
                       <span key={i} style={{
@@ -196,7 +196,7 @@ export default function DestinationToursPage() {
                     ))}
                   </div>
 
-                  
+                  {/* Price + CTA */}
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
                     <div>
                       <span style={{ fontSize: '0.75rem', color: '#94a3b8', display: 'block' }}>From</span>
@@ -230,7 +230,7 @@ export default function DestinationToursPage() {
           </div>
         )}
 
-        
+        {/* Custom trip CTA */}
         <div style={{
           marginTop: 48, background: 'linear-gradient(135deg, #1e293b, #0f172a)',
           borderRadius: 16, padding: '36px 40px',

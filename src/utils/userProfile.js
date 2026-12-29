@@ -45,7 +45,7 @@ export function getLoggedInUserProfile() {
       };
     }
   } catch {
-    
+    // ignore parse errors and fall back to individual keys
   }
 
   const fullName = localStorage.getItem('userName') || '';

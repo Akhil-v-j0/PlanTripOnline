@@ -7,10 +7,10 @@ import { useCart } from '../../context/CartContext';
 import { clearUserAuth } from '../../utils/userProfile';
 import '../../styles/header.css';
 
-
+// Known country slugs for detection
 const COUNTRY_SLUGS = featuredCountries.map(c => c.slug);
 
-
+// Navigation items config
 const NAV_ITEMS = [
   { key: 'nav.destinations',  label: 'Destinations',  path: 'destinations' },
   { key: 'nav.dayTours',      label: 'Day Tours',     path: 'day-tours' },
@@ -23,14 +23,14 @@ const NAV_ITEMS = [
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [openMenu, setOpenMenu] = useState(null); 
+  const [openMenu, setOpenMenu] = useState(null); // which nav item is click-locked open
   const navRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
   const { t } = useLanguage();
   const { count: cartCount, openCart } = useCart();
 
-  
+  // Detect if we're on a country page
   const pathSegments = location.pathname.split('/').filter(Boolean);
   const currentCountrySlug = COUNTRY_SLUGS.includes(pathSegments[0]) ? pathSegments[0] : null;
   const currentCountry = currentCountrySlug
@@ -45,7 +45,7 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  
+  // Close mobile menu on route change
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
@@ -71,7 +71,7 @@ export default function Header() {
   const [isProfileClicked, setIsProfileClicked] = useState(false);
   const profileMenuRef = useRef(null);
 
-  
+  // Close both profile dropdown and nav dropdowns on outside click
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (profileMenuRef.current && !profileMenuRef.current.contains(event.target)) {
@@ -85,7 +85,7 @@ export default function Header() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  
+  // Close locked menu on route change
   useEffect(() => { setOpenMenu(null); }, [location.pathname]);
 
   const handleNavClick = useCallback((path) => {
@@ -108,7 +108,7 @@ export default function Header() {
             </span>
           </Link>
 
-          
+          {/* Country Indicator Badge — shows when on a country page */}
           {currentCountry && (
             <Link to={`/${currentCountrySlug}`} className="country-badge">
               <span className="country-badge-name">{currentCountry.name}</span>
@@ -124,7 +124,7 @@ export default function Header() {
                   key={item.path}
                 >
                   {currentCountrySlug ? (
-                    
+                    /* COUNTRY MODE: Direct link, no dropdown */
                     <Link
                       to={`/${currentCountrySlug}/${item.path}`}
                       className={`nav-button nav-link ${
@@ -134,7 +134,7 @@ export default function Header() {
                       <span>{t(item.key, item.label)}</span>
                     </Link>
                   ) : (
-                    
+                    /* HOMEPAGE MODE: hover + click-lock dropdown */
                     <>
                       <button
                         className={`nav-button${isLocked ? ' nav-button--active' : ''}`}
@@ -250,9 +250,9 @@ export default function Header() {
           </button>
         </div>
 
-        
+        {/* Mobile Navigation */}
         <div className={`nav-mobile ${mobileMenuOpen ? 'active' : ''}`}>
-          
+          {/* Country indicator on mobile */}
           {currentCountry && (
             <div className="mobile-country-indicator">
               <span>{t('nav.exploring')} {currentCountry.name}</span>
@@ -262,7 +262,7 @@ export default function Header() {
           {NAV_ITEMS.map(item => (
             <div className="nav-mobile-item" key={item.path}>
               {currentCountrySlug ? (
-                
+                /* COUNTRY MODE: Direct link */
                 <Link
                   to={`/${currentCountrySlug}/${item.path}`}
                   className={`nav-mobile-button nav-mobile-link ${
@@ -272,7 +272,7 @@ export default function Header() {
                   {t(item.key, item.label)}
                 </Link>
               ) : (
-                
+                /* HOMEPAGE MODE: Show country list */
                 <details className="mobile-dropdown">
                   <summary className="nav-mobile-button">{t(item.key, item.label)}</summary>
                   <div className="mobile-dropdown-content">

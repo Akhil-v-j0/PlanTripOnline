@@ -1,15 +1,15 @@
-
-
-
-
-
-
-
-
+/**
+ * Shared reusable components & hooks for all admin content manager modules.
+ * - useCountries      (cached, single fetch per session)
+ * - useDestinations   (filtered by country_id)
+ * - CountrySelect / DestinationSelect / CountryFilterBar
+ * - ActiveToggle, SkeletonRow, ErrorBanner, TableActions
+ * - SlidePanel, Field, SaveButton, FormMessage
+ */
 import { useState, useEffect, useRef } from 'react';
 import { adminGet, adminUpload } from '../../../config/api';
 
-
+/* ── Module-level country cache (shared across all manager instances) ─── */
 let _countriesCache = null;
 let _countriesPromise = null;
 
@@ -27,19 +27,19 @@ function fetchCountriesOnce() {
       return _countriesCache;
     })
     .catch(() => {
-      _countriesPromise = null; 
+      _countriesPromise = null; // allow retry on next mount
       return [];
     });
   return _countriesPromise;
 }
 
-
+/* ── useCountries — returns cached country list ───────────────────────── */
 export function useCountries() {
   const [countries, setCountries] = useState(_countriesCache ?? []);
   const [loading,   setLoading]   = useState(!_countriesCache);
 
   useEffect(() => {
-    if (_countriesCache) return; 
+    if (_countriesCache) return; // already cached
     let alive = true;
     setLoading(true);
     fetchCountriesOnce().then(list => {
@@ -51,7 +51,7 @@ export function useCountries() {
   return { countries, loading };
 }
 
-
+/* ── CountrySelect — dropdown fed by cached countries ────────────────── */
 export function CountrySelect({ value, onChange, required = true }) {
   const { countries, loading } = useCountries();
   return (
@@ -79,10 +79,10 @@ export function CountrySelect({ value, onChange, required = true }) {
   );
 }
 
-
+/* ── CurrencySelect — re-exported from dedicated component ───────────── */
 export { default as CurrencySelect } from './CurrencySelect';
 
-
+/* ── useDestinations — fetches destinations for a given country_id ────── */
 export function useDestinations(countryId) {
   const [destinations, setDestinations] = useState([]);
   const [loading,      setLoading]      = useState(false);
@@ -90,7 +90,7 @@ export function useDestinations(countryId) {
 
   useEffect(() => {
     if (!countryId) { setDestinations([]); return; }
-    
+    // Cancel any in-flight request
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
@@ -111,7 +111,7 @@ export function useDestinations(countryId) {
   return { destinations, loading };
 }
 
-
+/* ── DestinationSelect — filtered by selected country ───────────────── */
 export function DestinationSelect({ countryId, value, onChange, required = false }) {
   const { destinations, loading } = useDestinations(countryId);
 
@@ -149,7 +149,7 @@ export function DestinationSelect({ countryId, value, onChange, required = false
   );
 }
 
-
+/* ── CountryFilterBar — search + country filter pill row ─────────────── */
 export function CountryFilterBar({ search, onSearch, countryId, onCountry, onRefresh }) {
   const { countries } = useCountries();
   return (
@@ -193,7 +193,7 @@ export function CountryFilterBar({ search, onSearch, countryId, onCountry, onRef
   );
 }
 
-
+/* ── ActiveToggle ─────────────────────────────────────────────────────── */
 export function ActiveToggle({ active, onToggle }) {
   return (
     <button
@@ -212,7 +212,7 @@ export function ActiveToggle({ active, onToggle }) {
   );
 }
 
-
+/* ── SkeletonRow ─────────────────────────────────────────────────────── */
 export function SkeletonRow({ cols = 5 }) {
   return (
     <tr>
@@ -225,7 +225,7 @@ export function SkeletonRow({ cols = 5 }) {
   );
 }
 
-
+/* ── ErrorBanner ─────────────────────────────────────────────────────── */
 export function ErrorBanner({ error, onRetry }) {
   if (!error) return null;
   return (
@@ -245,7 +245,7 @@ export function ErrorBanner({ error, onRetry }) {
   );
 }
 
-
+/* ── TableActions ────────────────────────────────────────────────────── */
 export function TableActions({ onEdit, onDelete }) {
   return (
     <div style={{ display: 'flex', gap: 6 }}>
@@ -261,9 +261,9 @@ export function TableActions({ onEdit, onDelete }) {
   );
 }
 
-
+/* ── SlidePanel ──────────────────────────────────────────────────────── */
 export function SlidePanel({ title, sub, onClose, children }) {
-  
+  /* Close on Escape key */
   useEffect(() => {
     const handler = e => { if (e.key === 'Escape') onClose(); };
     document.addEventListener('keydown', handler);
@@ -295,7 +295,7 @@ export function SlidePanel({ title, sub, onClose, children }) {
           @keyframes cmsModalIn { from { transform: translateY(8px) scale(.99); opacity: 0; } to { transform: none; opacity: 1; } }
           @keyframes admPulse   { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
         `}</style>
-        
+        {/* Header */}
         <div style={{
           padding: '16px 24px', background: '#fff',
           display: 'flex', justifyContent: 'space-between', alignItems: 'center',
@@ -317,7 +317,7 @@ export function SlidePanel({ title, sub, onClose, children }) {
   );
 }
 
-
+/* ── Field ───────────────────────────────────────────────────────────── */
 export function Field({ label, required, children, hint }) {
   return (
     <div style={{ marginBottom: 14 }}>
@@ -333,7 +333,7 @@ export function Field({ label, required, children, hint }) {
   );
 }
 
-
+/* ── Shared style objects ─────────────────────────────────────────────── */
 export const inputStyle = {
   width: '100%', padding: '8px 11px', border: '1px solid #d1d5db', borderRadius: 8,
   fontSize: '.86rem', outline: 'none', fontFamily: 'inherit', color: '#111827',
@@ -342,7 +342,7 @@ export const inputStyle = {
 
 export const selectStyle = { ...inputStyle };
 
-
+/* ── SaveButton ───────────────────────────────────────────────────────── */
 export function SaveButton({ saving, label = 'Save Changes' }) {
   return (
     <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: 14, borderTop: '1px solid #e5e7eb', marginTop: 10 }}>
@@ -359,7 +359,7 @@ export function SaveButton({ saving, label = 'Save Changes' }) {
   );
 }
 
-
+/* ── FormMessage ─────────────────────────────────────────────────────── */
 export function FormMessage({ msg }) {
   if (!msg) return null;
   const ok = msg.startsWith('✓');
@@ -372,7 +372,7 @@ export function FormMessage({ msg }) {
   );
 }
 
-
+/* ── EmptyState ──────────────────────────────────────────────────────── */
 export function EmptyState({ icon = '📭', title = 'Nothing here yet', action, onAction }) {
   return (
     <tr>
@@ -390,10 +390,10 @@ export function EmptyState({ icon = '📭', title = 'Nothing here yet', action, 
   );
 }
 
-
+/* ── safe — coerce null/undefined → '' for all controlled inputs ──────── */
 export const safeStr = v => (v == null ? '' : String(v));
 
-
+/** Sanitize an API object — replace all null string fields with '' */
 export function sanitize(obj) {
   if (!obj || typeof obj !== 'object') return obj;
   return Object.fromEntries(
@@ -401,7 +401,7 @@ export function sanitize(obj) {
   );
 }
 
-
+/* ── ImageUpload ──────────────────────────────────────────────────────── */
 export function ImageUpload({ value, onChange }) {
   const safeVal = safeStr(value);
   const [uploading, setUploading] = useState(false);
@@ -455,7 +455,7 @@ export function ImageUpload({ value, onChange }) {
         )}
       </label>
 
-      
+      {/* Error */}
       {error && (
         <div style={{ marginTop: 6, fontSize: '.76rem', color: '#b91c1c', fontWeight: 500,
           background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 6, padding: '6px 10px' }}>
@@ -463,7 +463,7 @@ export function ImageUpload({ value, onChange }) {
         </div>
       )}
 
-      
+      {/* Preview */}
       {safeVal && (
         <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 12, padding: 8, border: '1px solid #e5e7eb', borderRadius: 8, background: '#fff' }}>
           <img src={safeVal} alt="preview"
@@ -484,7 +484,7 @@ export function ImageUpload({ value, onChange }) {
   );
 }
 
-
+/* ── SectionHeading — clean section divider inside modals ─────────────── */
 export function SectionHeading({ title }) {
   return (
     <div style={{
@@ -498,7 +498,7 @@ export function SectionHeading({ title }) {
   );
 }
 
-
+/* ── RepeaterList — structured row builder ────────────────────────────── */
 export function RepeaterList({ items = [], onChange, fields, addLabel = '+ Add Row', emptyItem }) {
   const list = Array.isArray(items) ? items : [];
 
@@ -579,7 +579,7 @@ export function RepeaterList({ items = [], onChange, fields, addLabel = '+ Add R
   );
 }
 
-
+/* ── StringListInput — point-by-point string list with + Add button ──── */
 export function StringListInput({ items = [], onChange, placeholder = 'Enter item…', addLabel = '+ Add Item' }) {
   const list = Array.isArray(items) ? items : [];
 
@@ -629,7 +629,7 @@ export function StringListInput({ items = [], onChange, placeholder = 'Enter ite
   );
 }
 
-
+/* ── parseCSV — shared CSV parser for bulk imports ────────────────────── */
 export function parseCSV(text) {
   const lines = text.trim().split('\n');
   if (lines.length < 2) return [];

@@ -8,7 +8,7 @@ export default function DestinationDetail() {
   const navigate = useNavigate();
   const { formatPrice } = useCurrency();
 
-  
+  // Find the destination from country data
   const dest = (data.destinations || []).find(d => d.id === destSlug);
 
   if (!dest) {
@@ -20,7 +20,7 @@ export default function DestinationDetail() {
     );
   }
 
-  
+  // Pull related data from country context, filtered by this destination
   const tours = (data.dayTours || []).filter(t => t.location?.toLowerCase() === dest.name.toLowerCase());
   const hotels = (data.hotels || []).filter(h => h.destination?.toLowerCase() === dest.name.toLowerCase() || h.location?.toLowerCase().includes(dest.name.toLowerCase()));
   const packages = (data.tourPackages || []).filter(p => p.subtitle?.toLowerCase().includes(dest.name.toLowerCase()) || p.title?.toLowerCase().includes(dest.name.toLowerCase()));
@@ -39,7 +39,7 @@ export default function DestinationDetail() {
           font-family: 'Inter', system-ui, sans-serif;
         }
 
-        
+        /* ── Hero ── */
         .dest-detail-page .dd-hero {
           position: relative;
           height: 92vh;
@@ -175,7 +175,7 @@ export default function DestinationDetail() {
           background: rgba(255,255,255,0.22);
         }
 
-        
+        /* ── Highlights bar ── */
         .dest-detail-page .dd-highlights-bar {
           background: white;
           box-shadow: 0 4px 24px rgba(0,0,0,0.07);
@@ -212,7 +212,7 @@ export default function DestinationDetail() {
           white-space: nowrap;
         }
 
-        
+        /* ── Section commons ── */
         .dest-detail-page .dd-section {
           max-width: 1280px;
           margin: 0 auto;
@@ -251,7 +251,7 @@ export default function DestinationDetail() {
         }
         .dest-detail-page .dd-see-all:hover { gap: 8px; }
 
-        
+        /* ── Stats row ── */
         .dest-detail-page .dd-stats-row {
           background: white;
           border-top: 1px solid #f1f5f9;
@@ -274,7 +274,7 @@ export default function DestinationDetail() {
         .dest-detail-page .dd-stat-num { font-size: 2rem; font-weight: 900; color: #f97316; line-height: 1; }
         .dest-detail-page .dd-stat-label { font-size: 0.78rem; color: #94a3b8; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
 
-        
+        /* ── Tours grid ── */
         .dest-detail-page .dd-tours-grid {
           display: grid;
           grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -389,7 +389,7 @@ export default function DestinationDetail() {
         }
         .dest-detail-page .dd-book-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(249,115,22,0.35); }
 
-        
+        /* ── Hotels grid ── */
         .dest-detail-page .dd-hotels-bg {
           background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
           padding: 60px 0;
@@ -479,7 +479,7 @@ export default function DestinationDetail() {
         }
         .dest-detail-page .dd-enquire-btn:hover { transform: translateY(-2px); }
 
-        
+        /* ── Packages ── */
         .dest-detail-page .dd-pkg-grid {
           display: grid;
           grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -541,7 +541,7 @@ export default function DestinationDetail() {
         }
         .dest-detail-page .dd-pkg-btn:hover { background: #f97316; }
 
-        
+        /* ── CTA banner ── */
         .dest-detail-page .dd-cta-banner {
           background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
           padding: 70px 0;
@@ -565,7 +565,7 @@ export default function DestinationDetail() {
         }
         .dest-detail-page .dd-cta-inner a:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(0,0,0,0.28); }
 
-        
+        /* ── Empty states ── */
         .dest-detail-page .dd-empty {
           text-align: center;
           padding: 50px 20px;
@@ -577,7 +577,7 @@ export default function DestinationDetail() {
         .dest-detail-page .dd-empty h4 { font-size: 1.2rem; color: #64748b; margin-bottom: 8px; }
         .dest-detail-page .dd-empty p { font-size: 0.9rem; }
 
-        
+        /* ── Media ── */
         @media (max-width: 768px) {
           .dest-detail-page .dd-hero-content h1 { font-size: 3rem; letter-spacing: -1.5px; }
           .dest-detail-page .dd-stats-inner { grid-template-columns: repeat(2, 1fr); }
@@ -588,7 +588,7 @@ export default function DestinationDetail() {
         }
       `}</style>
 
-      
+      {/* ── Hero ── */}
       <div className="dd-hero">
         <div className="dd-hero-bg" style={{ backgroundImage: `url(${dest.image})` }}></div>
         <div className="dd-hero-overlay"></div>
@@ -619,7 +619,7 @@ export default function DestinationDetail() {
         </div>
       </div>
 
-      
+      {/* ── Highlights bar ── */}
       {dest.highlights?.length > 0 && (
         <div className="dd-highlights-bar">
           <div className="dd-highlights-inner">
@@ -631,7 +631,7 @@ export default function DestinationDetail() {
         </div>
       )}
 
-      
+      {/* ── Stats ── */}
       <div className="dd-stats-row">
         <div className="dd-stats-inner">
           <div className="dd-stat-card">
@@ -657,7 +657,7 @@ export default function DestinationDetail() {
         </div>
       </div>
 
-      
+      {/* ── Day Tours ── */}
       <div className="dd-section">
         <div className="dd-section-header">
           <div>
@@ -705,7 +705,7 @@ export default function DestinationDetail() {
         )}
       </div>
 
-      
+      {/* ── Hotels ── */}
       <div className="dd-hotels-bg">
         <div className="dd-section" style={{ paddingTop: 0, paddingBottom: 0 }}>
           <div className="dd-section-header">
@@ -748,7 +748,7 @@ export default function DestinationDetail() {
         </div>
       </div>
 
-      
+      {/* ── Packages ── */}
       {packages.length > 0 && (
         <div className="dd-section">
           <div className="dd-section-header">
@@ -788,7 +788,7 @@ export default function DestinationDetail() {
         </div>
       )}
 
-      
+      {/* ── CTA ── */}
       <div className="dd-cta-banner">
         <div className="dd-cta-inner">
           <h2>Ready to Explore {dest.name}?</h2>

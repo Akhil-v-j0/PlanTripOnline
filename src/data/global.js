@@ -1,4 +1,4 @@
-
+// Brand & Global Data
 export const brandInfo = {
   name: 'PlantripOnline',
   shortName: 'Plantrip',

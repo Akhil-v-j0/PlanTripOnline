@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
 
-
+/* ---------- tiny inline icon set (stroke icons) ---------- */
 const PATHS = {
   star: 'M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z',
   badge: 'M12 21a9 9 0 100-18 9 9 0 000 18zM9 9l6 6M15 9l-6 6',
@@ -93,7 +93,7 @@ export default function Hotels() {
         .hotels-page { background:#fafaf9; min-height:100vh; color:#1e293b; }
         .hotels-page * { box-sizing:border-box; }
 
-        
+        /* ---------- HERO ---------- */
         .hotels-page .ht-hero { position:relative; color:#fff; overflow:hidden;
           padding:140px 1.5rem 150px; }
         .hotels-page .ht-hero-bg { position:absolute; inset:0; background-size:cover; background-position:center right; }
@@ -112,7 +112,7 @@ export default function Hotels() {
         .hotels-page .ht-trust-item { display:flex; align-items:center; gap:10px; font-size:.88rem; font-weight:500; }
         .hotels-page .ht-trust-item svg { color:#ff8a1f; width:26px; height:26px; }
 
-        
+        /* ---------- SEARCH CARD ---------- */
         .hotels-page .ht-search-card { position:relative; z-index:5; max-width:1180px; margin:-62px auto 0;
           padding:0 1.5rem; }
         .hotels-page .ht-search-inner { background:#fff; border-radius:26px; padding:14px;
@@ -137,7 +137,7 @@ export default function Hotels() {
           box-shadow:0 8px 20px rgba(255,122,0,.35); transition:transform .2s, box-shadow .2s; }
         .hotels-page .ht-search-btn:hover { transform:translateY(-2px); box-shadow:0 12px 26px rgba(255,122,0,.45); }
 
-        
+        /* ---------- FILTER ROW ---------- */
         .hotels-page .ht-filter-row { max-width:1180px; margin:0 auto; padding:34px 1.5rem 0;
           display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
         .hotels-page .ht-pills { display:flex; gap:12px; flex-wrap:wrap; }
@@ -150,7 +150,7 @@ export default function Hotels() {
         .hotels-page .ht-count { font-size:.95rem; color:#475569; }
         .hotels-page .ht-count strong { color:#1e293b; font-weight:800; }
 
-        
+        /* ---------- GRID / CARDS ---------- */
         .hotels-page .ht-grid-section { max-width:1180px; margin:0 auto; padding:28px 1.5rem 80px; scroll-margin-top:90px; }
         .hotels-page .ht-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:26px; }
         .hotels-page .ht-card { background:#fff; border-radius:20px; overflow:hidden;
@@ -193,13 +193,13 @@ export default function Hotels() {
           box-shadow:0 6px 16px rgba(255,122,0,.3); transition:transform .2s, box-shadow .2s; }
         .hotels-page .ht-enquire:hover { transform:translateY(-2px); box-shadow:0 10px 22px rgba(255,122,0,.42); }
 
-        
+        /* ---------- EMPTY ---------- */
         .hotels-page .ht-empty { text-align:center; padding:70px 20px; background:#fff; border-radius:20px;
           box-shadow:0 4px 20px rgba(0,0,0,.05); }
         .hotels-page .ht-empty h3 { font-size:1.8rem; margin:0 0 10px; }
         .hotels-page .ht-empty p { color:#64748b; margin:0 0 24px; }
 
-        
+        /* ---------- RESPONSIVE ---------- */
         @media (max-width:1000px) { .hotels-page .ht-grid { grid-template-columns:repeat(2,1fr); } }
         @media (max-width:860px) {
           .hotels-page .ht-hero { padding:110px 1.25rem 130px; }
@@ -215,7 +215,7 @@ export default function Hotels() {
         }
       `}</style>
 
-      
+      {/* ---------- Hero ---------- */}
       <section className="ht-hero">
         <div className="ht-hero-bg" style={{ backgroundImage: `url(${data.heroImage})` }} />
         <div className="ht-hero-inner">
@@ -235,7 +235,7 @@ export default function Hotels() {
         </svg>
       </section>
 
-      
+      {/* ---------- Search card ---------- */}
       <div className="ht-search-card">
         <div className="ht-search-inner">
           <div className="ht-fields">
@@ -287,7 +287,7 @@ export default function Hotels() {
         </div>
       </div>
 
-      
+      {/* ---------- Category pills + count ---------- */}
       <div className="ht-filter-row">
         <div className="ht-pills">
           <button type="button" className={`ht-pill${activeCategory === 'all' ? ' active' : ''}`}
@@ -305,7 +305,7 @@ export default function Hotels() {
         </span>
       </div>
 
-      
+      {/* ---------- Grid ---------- */}
       <div className="ht-grid-section" ref={gridRef}>
         {filteredHotels.length > 0 ? (
           <div className="ht-grid">

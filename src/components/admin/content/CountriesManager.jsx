@@ -7,7 +7,7 @@ import {
 } from './ContentShared';
 import { invalidateCountriesCache } from './ContentShared';
 
-
+/* ── CountryForm ─────────────────────────────────────────────────────── */
 function CountryForm({ initial = {}, onSave, saving, msg }) {
   const [d, setD] = useState({
     name: '', slug: '', flag: '', currency_code: '', currency_symbol: '',
@@ -96,7 +96,7 @@ function CountryForm({ initial = {}, onSave, saving, msg }) {
   );
 }
 
-
+/* ── CountriesManager ────────────────────────────────────────────────── */
 export default function CountriesManager() {
   const { data, loading, error, refetch } = useAdminList('/api/admin/countries', { per_page: 100 });
   const [panel,  setPanel]  = useState(null);
@@ -156,7 +156,7 @@ export default function CountriesManager() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <style>{`@keyframes admPulse{0%,100%{opacity:1}50%{opacity:.4}}`}</style>
 
-      
+      {/* Header row */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
         <div>
           <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 900, color: '#0f172a' }}>🌍 Countries</h2>
@@ -179,7 +179,7 @@ export default function CountriesManager() {
 
       <ErrorBanner error={error} onRetry={refetch} />
 
-      
+      {/* Search + refresh bar */}
       <div style={{
         background: '#fff', borderRadius: 14, padding: '12px 16px',
         boxShadow: '0 2px 8px rgba(0,0,0,.05)', display: 'flex', gap: 10, flexWrap: 'wrap',
@@ -203,7 +203,7 @@ export default function CountriesManager() {
         >↻</button>
       </div>
 
-      
+      {/* Table */}
       <div style={{ background: '#fff', borderRadius: 20, boxShadow: '0 2px 12px rgba(0,0,0,.06)', overflow: 'hidden' }}>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '.82rem' }}>
@@ -223,32 +223,32 @@ export default function CountriesManager() {
                 ? Array.from({ length: 5 }).map((_, i) => <SkeletonRow key={i} cols={6} />)
                 : filtered.map(c => (
                   <tr key={c.id} style={{ borderTop: '1px solid #f8fafc' }}>
-                    
+                    {/* Flag */}
                     <td style={{ padding: '12px 14px', fontSize: '1.5rem', lineHeight: 1 }}>
                       {c.flag || '—'}
                     </td>
-                    
+                    {/* Name */}
                     <td style={{ padding: '12px 14px' }}>
                       <div style={{ fontWeight: 700, color: '#0f172a' }}>{c.name}</div>
                     </td>
-                    
+                    {/* Slug */}
                     <td style={{ padding: '12px 14px' }}>
                       <span style={{
                         fontSize: '.72rem', background: '#f1f5f9', color: '#475569',
                         borderRadius: 50, padding: '3px 10px', fontWeight: 600, fontFamily: 'monospace',
                       }}>{c.slug}</span>
                     </td>
-                    
+                    {/* Currency */}
                     <td style={{ padding: '12px 14px', color: '#475569' }}>
                       {c.currency_code
                         ? <span style={{ fontWeight: 600 }}>{c.currency_symbol} {c.currency_code}</span>
                         : '—'}
                     </td>
-                    
+                    {/* Status */}
                     <td style={{ padding: '12px 14px' }}>
                       <ActiveToggle active={c.is_active} onToggle={() => handleToggle(c)} />
                     </td>
-                    
+                    {/* Actions */}
                     <td style={{ padding: '12px 14px' }}>
                       <TableActions
                         onEdit={() => { setMsg(''); setPanel({ mode: 'edit', item: c }); }}
@@ -271,7 +271,7 @@ export default function CountriesManager() {
         </div>
       </div>
 
-      
+      {/* SlidePanel */}
       {panel && (
         <SlidePanel
           title={panel.mode === 'edit' ? (panel.item?.name || 'Edit Country') : 'Add New Country'}

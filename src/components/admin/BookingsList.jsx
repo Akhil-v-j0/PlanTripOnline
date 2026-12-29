@@ -19,11 +19,11 @@ function saveLocalBookings(list) {
   try {
     localStorage.setItem(LOCAL_BOOKINGS_KEY, JSON.stringify(list));
   } catch {
-    
+    // ignore storage errors
   }
 }
 
-
+/* ── Shared helpers ─────────────────────────────────────────────────────────── */
 function Badge({ value, map }) {
   const [bg, col] = map[value?.toLowerCase?.()] ?? ['#f1f5f9','#64748b'];
   return (
@@ -54,7 +54,7 @@ function SkeletonRow({ cols }) {
   );
 }
 
-
+/* ── Slide-out panel ─────────────────────────────────────────────────────────── */
 function BookingPanel({ booking, onClose, onUpdate }) {
   const [status,     setStatus]     = useState(booking.status     || 'pending');
   const [payStatus,  setPayStatus]  = useState(booking.payment_status || 'unpaid');
@@ -107,7 +107,7 @@ function BookingPanel({ booking, onClose, onUpdate }) {
       }}>
         <style>{`@keyframes slideInRight{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}`}</style>
 
-        
+        {/* Header */}
         <div style={{ padding:'20px 24px', borderBottom:'1px solid #f1f5f9',
           display:'flex', justifyContent:'space-between', alignItems:'center',
           background:'linear-gradient(135deg,#0f172a,#1e293b)' }}>
@@ -123,7 +123,7 @@ function BookingPanel({ booking, onClose, onUpdate }) {
 
         <div style={{ padding:'20px 24px' }}>
 
-          
+          {/* Traveller */}
           <div style={{ fontSize:'.72rem', fontWeight:800, color:'#94a3b8', textTransform:'uppercase',
             letterSpacing:'1px', marginBottom:10 }}>Traveller</div>
           <Row label="Name"      value={`${booking.first_name} ${booking.last_name}`} />
@@ -131,7 +131,7 @@ function BookingPanel({ booking, onClose, onUpdate }) {
           <Row label="WhatsApp"  value={booking.whatsapp} />
           <Row label="Nationality" value={booking.nationality} />
 
-          
+          {/* Trip */}
           <div style={{ fontSize:'.72rem', fontWeight:800, color:'#94a3b8', textTransform:'uppercase',
             letterSpacing:'1px', margin:'16px 0 10px' }}>Trip Details</div>
           <Row label="Destination" value={booking.destination} />
@@ -143,7 +143,7 @@ function BookingPanel({ booking, onClose, onUpdate }) {
           <Row label="Drop Point"  value={booking.drop_point} />
           {booking.special_requests && <Row label="Requests" value={booking.special_requests} />}
 
-          
+          {/* Payment */}
           <div style={{ fontSize:'.72rem', fontWeight:800, color:'#94a3b8', textTransform:'uppercase',
             letterSpacing:'1px', margin:'16px 0 10px' }}>Payment</div>
           <Row label="Method"    value={booking.payment_method} />
@@ -154,7 +154,7 @@ function BookingPanel({ booking, onClose, onUpdate }) {
           <Row label="Total"     value={booking.total_amount != null ? `${formatCurrencyAmount(booking.total_amount, booking.currency || 'USD')} ${booking.currency || 'USD'}` : null} />
           <Row label="Promo"     value={booking.promo_code} />
 
-          
+          {/* Admin controls */}
           <div style={{ fontSize:'.72rem', fontWeight:800, color:'#94a3b8', textTransform:'uppercase',
             letterSpacing:'1px', margin:'20px 0 12px' }}>Admin Actions</div>
 
@@ -207,7 +207,7 @@ function BookingPanel({ booking, onClose, onUpdate }) {
   );
 }
 
-
+/* ── CSV Export Helper ───────────────────────────────────────────────────────── */
 function exportCSV(rows, filename) {
   if (!rows.length) return;
   const headers = Object.keys(rows[0]);
@@ -226,7 +226,7 @@ function exportCSV(rows, filename) {
   URL.revokeObjectURL(url);
 }
 
-
+/* ── Main Component ──────────────────────────────────────────────────────────── */
 export default function BookingsList() {
   const { data, loading, error, refetch, filters, setFilters } =
     useAdminList('/api/admin/bookings', { status:'', payment_status:'', per_page:15 });
@@ -269,7 +269,7 @@ export default function BookingsList() {
     refetch();
   }
 
-  
+  // Client-side search
   const filtered = search.trim()
     ? bookings.filter(b =>
         [b.first_name, b.last_name, b.email, b.booking_reference, b.destination]
@@ -297,7 +297,7 @@ export default function BookingsList() {
     <div style={{ display:'flex', flexDirection:'column', gap:20 }}>
       <style>{`@keyframes admPulse{0%,100%{opacity:1}50%{opacity:.4}}`}</style>
 
-      
+      {/* Stats bar */}
       <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(160px,1fr))', gap:12 }}>
         {[
           { label:'Total', value: stats.total_bookings },
@@ -323,7 +323,7 @@ export default function BookingsList() {
           border:'none', borderRadius:8, padding:'5px 12px', cursor:'pointer', fontSize:'.78rem', fontWeight:700 }}>Retry</button>
       </div>}
 
-      
+      {/* Filter bar */}
       <div style={{ background:'#fff', borderRadius:16, padding:'16px 20px', boxShadow:'0 2px 8px rgba(0,0,0,.05)',
         display:'flex', gap:12, flexWrap:'wrap', alignItems:'center' }}>
         <input value={search} onChange={e => setSearch(e.target.value)}
@@ -354,7 +354,7 @@ export default function BookingsList() {
 
       </div>
 
-      
+      {/* Table */}
       <div style={{ background:'#fff', borderRadius:20, boxShadow:'0 2px 12px rgba(0,0,0,.06)', overflow:'hidden' }}>
         <div style={{ overflowX:'auto' }}>
           <table style={{ width:'100%', borderCollapse:'collapse', fontSize:'.82rem' }}>
@@ -426,7 +426,7 @@ export default function BookingsList() {
           </table>
         </div>
 
-        
+        {/* Pagination info */}
         {meta.last_page > 1 && (
           <div style={{ padding:'12px 20px', borderTop:'1px solid #f1f5f9', display:'flex',
             justifyContent:'space-between', alignItems:'center', fontSize:'.8rem', color:'#64748b' }}>
@@ -445,7 +445,7 @@ export default function BookingsList() {
         )}
       </div>
 
-      
+      {/* Detail panel */}
       {selected && (
         <BookingPanel
           booking={selected}

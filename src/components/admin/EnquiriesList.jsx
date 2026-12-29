@@ -32,7 +32,7 @@ function SkeletonRow({ cols }) {
   );
 }
 
-
+/* ── Enquiry Detail Slide-out ────────────────────────────────────────────────── */
 function EnquiryPanel({ enquiry, onClose, onUpdate }) {
   const [status, setStatus] = useState(enquiry.status || 'pending');
   const [notes,  setNotes]  = useState(enquiry.notes  || '');
@@ -66,7 +66,7 @@ function EnquiryPanel({ enquiry, onClose, onUpdate }) {
         animation:'slideInRight .25s cubic-bezier(.4,0,.2,1)' }}>
         <style>{`@keyframes slideInRight{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}`}</style>
 
-        
+        {/* Header */}
         <div style={{ padding:'20px 24px', borderBottom:'1px solid #f1f5f9',
           display:'flex', justifyContent:'space-between', alignItems:'center',
           background:'linear-gradient(135deg,#0f172a,#1e293b)' }}>
@@ -142,7 +142,7 @@ function EnquiryPanel({ enquiry, onClose, onUpdate }) {
   );
 }
 
-
+/* ── CSV Export Helper ───────────────────────────────────────────────────────── */
 function exportCSV(rows, filename) {
   if (!rows.length) return;
   const headers = Object.keys(rows[0]);
@@ -161,7 +161,7 @@ function exportCSV(rows, filename) {
   URL.revokeObjectURL(url);
 }
 
-
+/* ── Main Component ──────────────────────────────────────────────────────────── */
 export default function EnquiriesList() {
   const { data, loading, error, refetch, filters, setFilters } =
     useAdminList('/api/admin/enquiries', { status:'', per_page:15 });
@@ -198,7 +198,7 @@ export default function EnquiriesList() {
           borderRadius:8, padding:'5px 12px', cursor:'pointer', fontSize:'.78rem', fontWeight:700 }}>Retry</button>
       </div>}
 
-      
+      {/* Filter bar */}
       <div style={{ background:'#fff', borderRadius:16, padding:'16px 20px', boxShadow:'0 2px 8px rgba(0,0,0,.05)',
         display:'flex', gap:12, flexWrap:'wrap', alignItems:'center' }}>
         <input value={search} onChange={e => setSearch(e.target.value)}
@@ -219,7 +219,7 @@ export default function EnquiriesList() {
         </button>
       </div>
 
-      
+      {/* Table */}
       <div style={{ background:'#fff', borderRadius:20, boxShadow:'0 2px 12px rgba(0,0,0,.06)', overflow:'hidden' }}>
         <div style={{ padding:'18px 24px', borderBottom:'1px solid #f1f5f9', display:'flex',
           justifyContent:'space-between', alignItems:'center' }}>
@@ -285,7 +285,7 @@ export default function EnquiriesList() {
           </table>
         </div>
 
-        
+        {/* Pagination */}
         {(data?.last_page > 1) && (
           <div style={{ padding:'12px 20px', borderTop:'1px solid #f1f5f9', display:'flex',
             justifyContent:'space-between', alignItems:'center', fontSize:'.8rem', color:'#64748b' }}>

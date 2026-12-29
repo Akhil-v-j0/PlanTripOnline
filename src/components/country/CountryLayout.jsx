@@ -1,7 +1,7 @@
 import { Outlet, useParams, Navigate } from 'react-router-dom';
 import useCountryData from '../../hooks/useCountryData';
 
-
+// Known app routes that must NEVER be treated as country slugs
 const APP_ROUTES = new Set([
   'admin-dashboard', 'user-dashboard', 'login', 'signup', 'logout',
   'enquiry', 'plan-trip', 'destination-tours', 'book-trip',
@@ -12,7 +12,7 @@ const APP_ROUTES = new Set([
 export default function CountryLayout() {
   const { country } = useParams();
 
-  
+  // Hard guard — redirect app routes that leaked into /:country
   if (!country || APP_ROUTES.has(country)) {
     return <Navigate to="/" replace />;
   }

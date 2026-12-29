@@ -254,7 +254,7 @@ export default function DayToursManager() {
           <p style={{ margin: '2px 0 0', fontSize: '.82rem', color: '#64748b' }}>{filtered.length} of {all.length} tours</p>
         </div>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-          
+          {/* Hidden file input for CSV */}
           <input ref={fileRef} type="file" accept=".csv" style={{ display: 'none' }} onChange={handleImport} />
           <button
             onClick={() => fileRef.current?.click()}

@@ -23,7 +23,7 @@ export function CartProvider({ children }) {
     try {
       localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
     } catch {
-      
+      // ignore storage quota errors
     }
   }, [items]);
 

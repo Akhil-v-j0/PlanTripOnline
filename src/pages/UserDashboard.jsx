@@ -12,7 +12,7 @@ export default function UserDashboard() {
 
   return (
     <div className={styles.dashboardContainer}>
-      
+      {/* Sidebar */}
       <aside className={styles.sidebar}>
         <div className={styles.sidebarLogo}>
           <Link to="/" style={{ color: 'inherit', textDecoration: 'none' }}>
@@ -34,7 +34,7 @@ export default function UserDashboard() {
         </div>
       </aside>
 
-      
+      {/* Main Content */}
       <main className={styles.mainContent}>
         <header className={styles.header}>
           <div className={styles.headerTitle}>Dashboard</div>

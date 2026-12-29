@@ -1,6 +1,6 @@
-
-
-
+/**
+ * ReviewsManager — Manage customer reviews via /api/admin/reviews
+ */
 import { useState } from 'react';
 import { useAdminList } from '../../../hooks/useAdminApi';
 import { adminPut, adminDelete } from '../../../config/api';
@@ -9,7 +9,7 @@ import {
   Field, inputStyle, SaveButton, FormMessage, EmptyState,
 } from './ContentShared';
 
-
+/* ── Star display ─────────────────────────────────────────────────────────── */
 function Stars({ rating }) {
   return (
     <span style={{ fontSize: '1rem', letterSpacing: 1 }}>
@@ -20,7 +20,7 @@ function Stars({ rating }) {
   );
 }
 
-
+/* ── Status badge ─────────────────────────────────────────────────────────── */
 const STATUS_COLORS = {
   pending:  { bg: '#fef9c3', color: '#a16207', border: '#fde68a' },
   approved: { bg: '#dcfce7', color: '#16a34a', border: '#bbf7d0' },
@@ -40,7 +40,7 @@ function StatusBadge({ status }) {
   );
 }
 
-
+/* ── View / Edit panel ────────────────────────────────────────────────────── */
 function ReviewPanel({ review, onClose, onSaved }) {
   const [status,    setStatus]    = useState(review.status || 'pending');
   const [adminNote, setAdminNote] = useState(review.admin_note || '');
@@ -69,7 +69,7 @@ function ReviewPanel({ review, onClose, onSaved }) {
     >
       <FormMessage msg={msg} />
 
-      
+      {/* Review info */}
       <div style={{
         background: '#f8fafc', borderRadius: 12, padding: '16px',
         marginBottom: 20, border: '1px solid #e2e8f0',
@@ -132,13 +132,13 @@ function ReviewPanel({ review, onClose, onSaved }) {
   );
 }
 
-
+/* ── Main component ───────────────────────────────────────────────────────── */
 export default function ReviewsManager() {
   const { data, loading, error, refetch, filters, setFilters } =
     useAdminList('/api/admin/reviews', { status: '', per_page: 20 });
 
   const [search,  setSearch]  = useState('');
-  const [panel,   setPanel]   = useState(null); 
+  const [panel,   setPanel]   = useState(null); // { review }
   const [deleting, setDeleting] = useState(null);
 
   const all = Array.isArray(data) ? data : (data?.data ?? []);
@@ -175,7 +175,7 @@ export default function ReviewsManager() {
     }
   }
 
-  
+  /* shared cell style */
   const th = {
     padding: '11px 14px', textAlign: 'left', fontSize: '.68rem',
     fontWeight: 800, color: '#64748b', textTransform: 'uppercase',
@@ -186,7 +186,7 @@ export default function ReviewsManager() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      
+      {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
         <div>
           <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 900, color: '#0f172a' }}>
@@ -198,7 +198,7 @@ export default function ReviewsManager() {
         </div>
       </div>
 
-      
+      {/* Filter bar */}
       <div style={{
         background: '#fff', borderRadius: 14, padding: '12px 16px',
         boxShadow: '0 2px 8px rgba(0,0,0,.05)', display: 'flex', gap: 10, flexWrap: 'wrap',
@@ -237,7 +237,7 @@ export default function ReviewsManager() {
 
       <ErrorBanner error={error} onRetry={refetch} />
 
-      
+      {/* Table */}
       <div style={{
         background: '#fff', borderRadius: 16, overflow: 'hidden',
         boxShadow: '0 2px 12px rgba(0,0,0,.06)', border: '1px solid #e2e8f0',
@@ -304,7 +304,7 @@ export default function ReviewsManager() {
                       </td>
                       <td style={td}>
                         <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
-                          
+                          {/* Approve / Reject quick actions */}
                           {review.status !== 'approved' && (
                             <button
                               onClick={() => quickStatus(review, 'approved')}
@@ -327,7 +327,7 @@ export default function ReviewsManager() {
                               }}
                             >✕ Reject</button>
                           )}
-                          
+                          {/* View */}
                           <button
                             onClick={() => setPanel({ review })}
                             style={{
@@ -336,7 +336,7 @@ export default function ReviewsManager() {
                               fontWeight: 700, cursor: 'pointer',
                             }}
                           >View</button>
-                          
+                          {/* Delete */}
                           <button
                             onClick={() => handleDelete(review)}
                             disabled={deleting === review.id}
@@ -357,7 +357,7 @@ export default function ReviewsManager() {
         </div>
       </div>
 
-      
+      {/* Slide panel */}
       {panel && (
         <ReviewPanel
           review={panel.review}

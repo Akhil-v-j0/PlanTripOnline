@@ -1,8 +1,8 @@
-
-
-
-
-
+/**
+ * DestinationsManager — Two-level UI
+ * Level 1: Country cards grid (Thailand, Malaysia, …)
+ * Level 2: Sub-destinations list for the selected country (Bangkok, Phuket, …)
+ */
 import { useState } from 'react';
 import { useAdminList } from '../../../hooks/useAdminApi';
 import { adminPost, adminPut, adminDelete } from '../../../config/api';
@@ -12,7 +12,7 @@ import {
   SlidePanel, Field, inputStyle, SaveButton, FormMessage, ImageUpload,
 } from './ContentShared';
 
-
+/* ── Sub-destination form ─────────────────────────────────────────────────── */
 function DestForm({ initial = {}, countryId, onSave, saving, msg }) {
   const [d, setD] = useState({
     country_id: countryId, slug: '', name: '', image: '', badge: '',
@@ -58,7 +58,7 @@ function DestForm({ initial = {}, countryId, onSave, saving, msg }) {
   );
 }
 
-
+/* ── Sub-destinations list for one country ────────────────────────────────── */
 function SubDestinationsList({ country, onBack }) {
   const { data, loading, error, refetch } = useAdminList('/api/admin/destinations', { country_id: country.id, per_page: 100 });
   const [panel,  setPanel]  = useState(null);
@@ -98,7 +98,7 @@ function SubDestinationsList({ country, onBack }) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <style>{`@keyframes admPulse{0%,100%{opacity:1}50%{opacity:.4}}`}</style>
 
-      
+      {/* Breadcrumb header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <button
@@ -130,7 +130,7 @@ function SubDestinationsList({ country, onBack }) {
 
       <ErrorBanner error={error} onRetry={refetch} />
 
-      
+      {/* Search */}
       <div style={{
         background: '#fff', borderRadius: 14, padding: '12px 16px',
         boxShadow: '0 2px 8px rgba(0,0,0,.05)', display: 'flex', gap: 10,
@@ -143,7 +143,7 @@ function SubDestinationsList({ country, onBack }) {
         <button onClick={refetch} style={{ padding: '8px 16px', background: '#f97316', color: '#fff', border: 'none', borderRadius: 10, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}>↻</button>
       </div>
 
-      
+      {/* Table */}
       <div style={{ background: '#fff', borderRadius: 20, boxShadow: '0 2px 12px rgba(0,0,0,.06)', overflow: 'hidden' }}>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '.82rem' }}>
@@ -192,7 +192,7 @@ function SubDestinationsList({ country, onBack }) {
         </div>
       </div>
 
-      
+      {/* Slide panel */}
       {panel && (
         <SlidePanel
           title={panel.mode === 'edit' ? (panel.item?.name || 'Edit Destination') : `Add Destination in ${country.name}`}
@@ -206,7 +206,7 @@ function SubDestinationsList({ country, onBack }) {
   );
 }
 
-
+/* ── Country card grid (Level 1) ─────────────────────────────────────────── */
 function CountryCards({ onSelect }) {
   const { countries, loading } = useCountries();
 
@@ -251,7 +251,7 @@ function CountryCards({ onSelect }) {
   );
 }
 
-
+/* ── Root component ──────────────────────────────────────────────────────── */
 export default function DestinationsManager() {
   const [selectedCountry, setSelectedCountry] = useState(null);
 

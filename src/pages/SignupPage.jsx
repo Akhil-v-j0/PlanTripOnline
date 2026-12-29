@@ -22,7 +22,7 @@ export default function SignupPage() {
 
   useEffect(() => {
     const handleMouseMove = (e) => {
-      
+      // First eye
       if (showPassword && eyeBtnRef.current) {
         const eyeRect = eyeBtnRef.current.getBoundingClientRect();
         const deltaX = e.clientX - (eyeRect.left + eyeRect.width / 2);
@@ -32,7 +32,7 @@ export default function SignupPage() {
         const moveDistance = Math.min(distance / 20, 1.5);
         setPupilTransform(`translate(${Math.cos(angle) * moveDistance}px, ${Math.sin(angle) * moveDistance}px)`);
       }
-      
+      // Second eye
       if (showConfirmPassword && eyeBtnConfirmRef.current) {
         const eyeRect = eyeBtnConfirmRef.current.getBoundingClientRect();
         const deltaX = e.clientX - (eyeRect.left + eyeRect.width / 2);
@@ -107,9 +107,9 @@ export default function SignupPage() {
         <title>Sign Up - PlantripOnline</title>
       </Helmet>
 
-      
+      {/* Embedded Styles */}
       <style>{`
-        
+        /* Back Button */
         .signup-page .back-button {
             position: fixed;
             top: 20px;
@@ -143,7 +143,7 @@ export default function SignupPage() {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
         }
 
-        
+        /* Homepage Background Integration */
         .signup-page .homepage-background {
             position: fixed;
             top: 0;
@@ -326,7 +326,7 @@ export default function SignupPage() {
         .signup-page .form-group:nth-child(1) { animation-delay: 0.6s; }
         .signup-page .form-group:nth-child(2) { animation-delay: 0.65s; }
 
-        
+        /* Phone-Country row animation */
         .signup-page .phone-country-row {
             opacity: 0;
             transform: translateX(30px);
@@ -334,7 +334,7 @@ export default function SignupPage() {
             animation-delay: 0.7s;
         }
 
-        
+        /* Password row animation */
         .signup-page .password-row { 
             opacity: 0;
             transform: translateX(30px);
@@ -342,7 +342,7 @@ export default function SignupPage() {
             animation-delay: 0.75s;
         }
 
-        
+        /* Phone-Country row layout */
         .signup-page .phone-country-row {
             display: flex;
             gap: 15px;
@@ -354,11 +354,11 @@ export default function SignupPage() {
         }
 
         .signup-page .country-field {
-            flex: 1; 
+            flex: 1; /* 1/3 width */
         }
 
         .signup-page .phone-field {
-            flex: 2; 
+            flex: 2; /* 2/3 width */
         }
 
         .signup-page .phone-field .form-group,
@@ -445,7 +445,7 @@ export default function SignupPage() {
             color: rgba(255, 255, 255, 0.4);
         }
 
-        
+        /* Password row layout */
         .signup-page .password-row {
             display: flex;
             gap: 15px;
@@ -657,12 +657,12 @@ export default function SignupPage() {
         }
       `}</style>
 
-      
+      {/* Back Button */}
       <Link to="/" className="back-button">
         ← Back to Homepage
       </Link>
       
-      
+      {/* Homepage Background */}
       <div className="homepage-background"></div>
       
       <div className="signup-container">

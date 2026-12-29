@@ -6,7 +6,7 @@ export default function CurrencyLanguageSwitcher({ compact = false }) {
   const { currency, setCurrency, currencies } = useCurrency();
   const { language, setLanguage, languages, currentLanguage, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState('currency'); 
+  const [activeTab, setActiveTab] = useState('currency'); // 'currency' | 'language'
   const containerRef = useRef(null);
 
   useEffect(() => {

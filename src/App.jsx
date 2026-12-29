@@ -40,10 +40,10 @@ export default function App() {
       <ScrollToTop />
       <BookingCartDrawer />
       <Routes>
-        
+        {/* Auth and Dashboard Routes without Header/Footer */}
         <Route path="login" element={<LoginPage />} />
         <Route path="signup" element={<SignupPage />} />
-        
+        {/* ── Admin Dashboard — explicit sub-routes beat /:country/* in RR scoring ── */}
         {[
           '', 'home-page', 'bookings', 'enquiries', 'users', 'promo-codes',
           'day-tours', 'tour-packages', 'hotels', 'transfers', 'destinations',
@@ -60,7 +60,7 @@ export default function App() {
           />
         ))}
 
-        
+        {/* ── User Dashboard ─────────────────────────────────────────────────── */}
         <Route path="user-dashboard/*" element={
           <ProtectedRoute userOnly>
             <UserDashboard />

@@ -7,7 +7,7 @@ import { useCart } from '../../context/CartContext';
 import { getLoggedInUserProfile } from '../../utils/userProfile';
 import { normalisePkg, useFreshDetailItem } from '../../hooks/useCountryData';
 
-
+/* ── Child Age Popup ───────────────────────────────── */
 function ChildAgePopup({ onAdd, onClose }) {
   const [age, setAge] = useState('');
   const ref = useRef(null);
@@ -97,11 +97,12 @@ export default function PackageDetail() {
   const [activeTab,   setActiveTab]   = useState('overview');
   const [showBooking, setShowBooking] = useState(false);
 
+  // form state
   const [firstName,   setFirstName]   = useState('');
   const [lastName,    setLastName]    = useState('');
   const [nationality, setNation]      = useState('India');
   const [adults,      setAdults]      = useState(2);
-  const [kids,        setKids]        = useState([]);
+  const [kids,        setKids]        = useState([]);  // [{age}]
   const [showKidPop,  setShowKidPop]  = useState(false);
   const [arrDate,     setArrDate]     = useState('');
   const [depDate,     setDepDate]     = useState('');
@@ -267,10 +268,10 @@ export default function PackageDetail() {
       </Helmet>
 
       <style>{`
-        @import url('https:
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
         .pd-page { background:#f8fafc; min-height:100vh; font-family:'Inter',system-ui,sans-serif; }
 
-        
+        /* Hero */
         .pd-hero { position:relative; height:62vh; min-height:440px; overflow:hidden; }
         .pd-hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(0.35); transform:scale(1.06); transition:transform 10s ease; }
         .pd-hero:hover img { transform:scale(1.1); }
@@ -285,7 +286,7 @@ export default function PackageDetail() {
         .pd-hero-stat.price { background:rgba(249,115,22,0.25); border-color:rgba(249,115,22,0.55); }
         .pd-hero-stat.price strong { color:#fb923c; font-size:1rem; font-weight:900; }
 
-        
+        /* Tab bar */
         .pd-tab-bar { background:white; border-bottom:2px solid #f1f5f9; position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(0,0,0,0.05); }
         .pd-tab-inner { max-width:1280px; margin:0 auto; padding:0 1.5rem; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; }
         .pd-tab-inner::-webkit-scrollbar { display:none; }
@@ -293,11 +294,11 @@ export default function PackageDetail() {
         .pd-tab-btn:hover { color:#f97316; }
         .pd-tab-btn.active { color:#f97316; border-bottom-color:#f97316; }
 
-        
+        /* Body layout */
         .pd-body { max-width:1280px; margin:0 auto; padding:40px 1.5rem 80px; display:grid; grid-template-columns:1fr 380px; gap:36px; align-items:start; }
         @media(max-width:1024px){ .pd-body { grid-template-columns:1fr; } }
 
-        
+        /* Content panel */
         .pd-panel { background:white; border-radius:20px; padding:36px; box-shadow:0 4px 20px rgba(0,0,0,0.06); }
         .pd-panel h2 { font-size:1.5rem; font-weight:800; color:#1e293b; margin-bottom:20px; }
         .pd-panel p { color:#64748b; line-height:1.7; font-size:0.95rem; }
@@ -325,7 +326,7 @@ export default function PackageDetail() {
         .pd-includes-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
         .pd-include-chip { background:#fff7ed; border:1px solid #fed7aa; color:#c2410c; padding:6px 14px; border-radius:50px; font-size:0.82rem; font-weight:600; }
 
-        
+        /* Sidebar */
         .pd-sidebar { position:sticky; top:80px; display:flex; flex-direction:column; gap:20px; }
         .pd-rate-card { background:white; border-radius:20px; padding:28px; box-shadow:0 8px 30px rgba(0,0,0,0.08); }
         .pd-rate-label { font-size:0.75rem; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
@@ -341,14 +342,14 @@ export default function PackageDetail() {
         .pd-book-now-btn:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(249,115,22,0.45); }
         .pd-guarantee { display:flex; align-items:center; gap:6px; justify-content:center; margin-top:14px; font-size:0.76rem; color:#94a3b8; }
 
-        
+        /* Booking overlay */
         .pd-booking-overlay { position:fixed; inset:0; background:#f8fafc; z-index:200; overflow-y:auto; animation:pdSlideIn 0.3s ease; }
         @keyframes pdSlideIn { from{transform:translateX(60px);opacity:0;} to{transform:translateX(0);opacity:1;} }
         .pd-booking-inner { max-width:800px; margin:0 auto; padding:24px 24px 80px; }
         .pd-booking-back { display:inline-flex; align-items:center; gap:8px; background:none; border:none; color:#64748b; font-size:0.88rem; font-weight:600; cursor:pointer; padding:10px 0; margin-bottom:20px; font-family:inherit; transition:color 0.2s; }
         .pd-booking-back:hover { color:#f97316; }
 
-        
+        /* Booking header card */
         .pd-booking-header { background:white; border-radius:20px; padding:24px 28px; box-shadow:0 4px 20px rgba(0,0,0,0.07); margin-bottom:20px; display:flex; gap:20px; align-items:center; flex-wrap:wrap; }
         .pd-booking-header img { width:100px; height:75px; border-radius:12px; object-fit:cover; flex-shrink:0; }
         .pd-booking-header-info { flex:1; min-width:0; }
@@ -361,7 +362,7 @@ export default function PackageDetail() {
         .pd-booking-header-price .pb-price-big small { font-size:0.78rem; color:#94a3b8; font-weight:400; }
         .pd-booking-header-price .pb-child-price { font-size:0.8rem; color:#64748b; margin-top:2px; }
 
-        
+        /* Booking form */
         .pd-booking-form-card { background:white; border-radius:20px; padding:32px; box-shadow:0 4px 20px rgba(0,0,0,0.07); }
         .pd-booking-form-card h2 { font-size:1.25rem; font-weight:800; color:#1e293b; margin-bottom:24px; }
         .pd-form { display:flex; flex-direction:column; gap:16px; }
@@ -402,7 +403,7 @@ export default function PackageDetail() {
         }
       `}</style>
 
-      
+      {/* Hero */}
       <div className="pd-hero">
         <img src={pkg.image} alt={pkg.title} />
         <div className="pd-hero-overlay" />
@@ -420,7 +421,7 @@ export default function PackageDetail() {
         </div>
       </div>
 
-      
+      {/* Tab bar */}
       <div className="pd-tab-bar">
         <div className="pd-tab-inner">
           {TABS.map(t => (
@@ -431,10 +432,10 @@ export default function PackageDetail() {
         </div>
       </div>
 
-      
+      {/* Body */}
       <div className="pd-body">
 
-        
+        {/* Left content */}
         <div>
           {activeTab === 'overview' && (
             <div className="pd-panel">
@@ -521,7 +522,7 @@ export default function PackageDetail() {
           )}
         </div>
 
-        
+        {/* Right sidebar */}
         <div className="pd-sidebar">
           <div className="pd-rate-card">
             <div className="pd-rate-label">{t('common.rateFrom')}</div>
@@ -553,7 +554,7 @@ export default function PackageDetail() {
 
       </div>
 
-      
+      {/* Full-page booking overlay */}
       {showBooking && (
         <div className="pd-booking-overlay">
           <div className="pd-booking-inner">
@@ -562,7 +563,7 @@ export default function PackageDetail() {
               ← Back to Package Details
             </button>
 
-            
+            {/* Package summary header */}
             <div className="pd-booking-header">
               <img src={pkg.image} alt={pkg.title} />
               <div className="pd-booking-header-info">
@@ -579,12 +580,12 @@ export default function PackageDetail() {
               </div>
             </div>
 
-            
+            {/* Booking form */}
             <div className="pd-booking-form-card">
               <h2>Complete Your Booking</h2>
               <form className="pd-form" onSubmit={handleConfirm}>
 
-                
+                {/* Name + Nationality */}
                 <div className="pd-form-row3">
                   <div className={`pd-field${errors.firstName ? ' error' : ''}`}>
                     <label>First Name</label>
@@ -604,7 +605,7 @@ export default function PackageDetail() {
                   </div>
                 </div>
 
-                
+                {/* Pax + Arrival Date */}
                 <div className="pd-form-row">
 {showKidPop && <ChildAgePopup onAdd={a => { setKids(k => [...k, {age:a}]); setShowKidPop(false); }} onClose={() => setShowKidPop(false)} />}
 
@@ -644,7 +645,7 @@ export default function PackageDetail() {
                   </div>
                 </div>
 
-                
+                {/* Contact */}
                 <div className={`pd-field${errors.email ? ' error' : ''}`}>
                   <label>Email ID</label>
                   <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="john@email.com" />
@@ -674,7 +675,7 @@ export default function PackageDetail() {
 
                 <div className="pd-divider" />
 
-                
+                {/* Arrival flight */}
                 <div className="pd-form-row3">
                   <div className="pd-field">
                     <label>Arrival Flight No.</label>
@@ -690,7 +691,7 @@ export default function PackageDetail() {
                   </div>
                 </div>
 
-                
+                {/* Departure flight */}
                 <div className="pd-form-row3">
                   <div className="pd-field">
                     <label>Departure Flight No.</label>
@@ -708,7 +709,7 @@ export default function PackageDetail() {
 
                 <div className="pd-divider" />
 
-                
+                {/* Package display + room + hotel */}
                 <div className="pd-pkg-display">
                   <div className="pd-pkg-display-label">Package Selected</div>
                   <div className="pd-pkg-display-name">{pkg.title}</div>
@@ -730,7 +731,7 @@ export default function PackageDetail() {
                   </div>
                 </div>
 
-                
+                {/* Note */}
                 <div className="pd-field">
                   <label>Note / Special Requests</label>
                   <textarea value={note} onChange={e => setNote(e.target.value)} placeholder="Any special requirements, dietary preferences, accessibility needs..." rows={3} />
@@ -738,7 +739,7 @@ export default function PackageDetail() {
 
                 <div className="pd-divider" />
 
-                
+                {/* Price summary */}
                 <div className="pd-price-summary">
                   <div className="pd-price-row"><span>Adult × {adults}</span><span>{formatPrice(adultTotal, pkg.currency || data?.currency || 'USD')}</span></div>
                   {kids.map((k, i) => <div className="pd-price-row" key={i}><span>Child ({k.age} yr)</span><span>{formatPrice(pkg.childPrice, pkg.currency || data?.currency || 'USD')}</span></div>)}

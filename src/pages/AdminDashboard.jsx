@@ -18,7 +18,7 @@ import AdminProfileSettings from '../components/admin/AdminProfileSettings';
 import CurrencySettings from '../components/admin/CurrencySettings';
 import HomePageManager      from '../components/admin/content/HomePageManager';
 
-
+/* ── Error Boundary ─────────────────────────────────────────────────────── */
 class PanelErrorBoundary extends Component {
   constructor(props) { super(props); this.state = { hasError: false, msg: '' }; }
   static getDerivedStateFromError(e) { return { hasError: true, msg: e?.message || 'Unexpected error' }; }
@@ -41,7 +41,7 @@ class PanelErrorBoundary extends Component {
   }
 }
 
-
+/* ── Nav definitions ────────────────────────────────────────────────────── */
 const NAV_MAIN = [
   { label:'Overview',  path:'', icon:'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6', exact:true },
   { label:'Bookings',  path:'bookings',  icon:'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2' },
@@ -69,7 +69,7 @@ const NAV_ALL = [
   { label:'Profile', path:'profile' },
 ];
 
-
+/* ── Panel map ──────────────────────────────────────────────────────────── */
 const PANELS = {
   '':              <AdminOverview />,
   'home-page':     <HomePageManager />,
@@ -88,7 +88,7 @@ const PANELS = {
   'profile':       <AdminProfileSettings />,
 };
 
-
+/* ── SVG icon ───────────────────────────────────────────────────────────── */
 const Ico = ({ d, size = 18 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
     stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -96,7 +96,7 @@ const Ico = ({ d, size = 18 }) => (
   </svg>
 );
 
-
+/* ── Nav link ───────────────────────────────────────────────────────────── */
 function NavLink({ item, active, collapsed }) {
   return (
     <Link
@@ -114,7 +114,7 @@ function NavLink({ item, active, collapsed }) {
   );
 }
 
-
+/* ── CSS ────────────────────────────────────────────────────────────────── */
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 *, *::before, *::after { box-sizing: border-box; }
@@ -123,7 +123,7 @@ const CSS = `
 ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.12); border-radius: 99px; }
 .adm-main ::-webkit-scrollbar-thumb { background: #cbd5e1; }
 
-
+/* ── Sidebar ── */
 .adm-sidebar {
   width: 250px;
   background: linear-gradient(180deg,#0a0e17 0%,#101625 50%,#131a2c 100%);
@@ -145,7 +145,7 @@ const CSS = `
 }
 @media(max-width:900px){ .adm-overlay { display: block; } }
 
-
+/* ── Brand Header ── */
 .adm-brand-link {
   padding: 18px 16px 16px;
   display: flex; align-items: center; gap: 12px;
@@ -189,7 +189,7 @@ const CSS = `
   box-shadow: 0 0 6px rgba(16,185,129,.7); display: inline-block;
 }
 
-
+/* Collapsed brand */
 .adm-sidebar.collapsed .adm-brand-link {
   padding: 16px 0; justify-content: center;
 }
@@ -197,7 +197,7 @@ const CSS = `
   display: none !important;
 }
 
-
+/* ── Nav Scroll Container ── */
 .adm-nav { flex: 1; padding: 12px 10px; overflow-y: auto; overflow-x: visible; }
 .adm-sidebar.collapsed .adm-nav { padding: 12px 0; }
 
@@ -212,7 +212,7 @@ const CSS = `
 .adm-nav-divider { height: 1px; background: rgba(255,255,255,.05); margin: 6px 8px; }
 .adm-sidebar.collapsed .adm-nav-divider { width: 28px; margin: 8px auto; opacity: .6; }
 
-
+/* ── Nav Links ── */
 .adm-nav-link {
   display: flex; align-items: center; gap: 11px;
   padding: 9px 12px; border-radius: 12px; margin: 2px 0;
@@ -242,7 +242,7 @@ const CSS = `
   box-shadow: 0 0 8px rgba(249,115,22,.8);
 }
 
-
+/* Collapsed nav link tiles */
 .adm-sidebar.collapsed .adm-nav-link {
   width: 44px; height: 44px; margin: 5px auto; padding: 0;
   justify-content: center; border-radius: 12px;
@@ -252,7 +252,7 @@ const CSS = `
   display: none !important;
 }
 
-
+/* ── Floating Tooltip for Collapsed Mode ── */
 .adm-tooltip {
   position: absolute; left: calc(100% + 14px); top: 50%;
   transform: translateY(-50%) translateX(-6px);
@@ -278,7 +278,7 @@ const CSS = `
   transform: translateY(-50%) translateX(0);
 }
 
-
+/* ── User Box ── */
 .adm-user-box {
   padding: 12px 14px; border-top: 1px solid rgba(255,255,255,.06);
   display: flex; align-items: center; gap: 11px; overflow: visible; flex-shrink: 0;
@@ -299,7 +299,7 @@ const CSS = `
 .adm-user-edit  { flex-shrink: 0; color: rgba(255,255,255,.25); transition: color .18s; }
 .adm-user-box:hover .adm-user-edit { color: #f97316; }
 
-
+/* Collapsed user box */
 .adm-sidebar.collapsed .adm-user-box {
   padding: 12px 0; justify-content: center; width: 100%;
 }
@@ -308,7 +308,7 @@ const CSS = `
   display: none !important;
 }
 
-
+/* ── Logout Button ── */
 .adm-logout-btn {
   width: 100%; padding: 12px 14px; background: none; border: none; cursor: pointer;
   display: flex; align-items: center; gap: 11px;
@@ -319,7 +319,7 @@ const CSS = `
 }
 .adm-logout-btn:hover { color: #ef4444; background: rgba(239,68,68,.08); }
 
-
+/* Collapsed logout */
 .adm-sidebar.collapsed .adm-logout-btn {
   width: 44px; height: 44px; margin: 8px auto 10px; padding: 0;
   border-radius: 12px; border-top: none; justify-content: center;
@@ -328,7 +328,7 @@ const CSS = `
   display: none !important;
 }
 
-
+/* ── Main Area ── */
 .adm-main {
   margin-left: 250px; flex: 1; display: flex; flex-direction: column;
   min-height: 100vh; transition: margin-left .24s cubic-bezier(.4,0,.2,1);
@@ -337,7 +337,7 @@ const CSS = `
 .adm-main.collapsed { margin-left: 70px; }
 @media(max-width:900px){ .adm-main, .adm-main.collapsed { margin-left: 0; } }
 
-
+/* ── Topbar ── */
 .adm-topbar {
   background: rgba(255,255,255,.95); backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(226,232,240,.8);
@@ -379,17 +379,17 @@ const CSS = `
 }
 .adm-topbar-icon-btn:hover { border-color: #f97316; color: #f97316; background: #fff7ed; }
 
-
+/* ── Content ── */
 .adm-content { padding: 28px; flex: 1; }
 @media(max-width:640px){ .adm-content { padding: 16px; } }
 
-
+/* ── Animations ── */
 @keyframes admPulse { 0%,100%{opacity:1} 50%{opacity:.4} }
 @keyframes admFadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
 .adm-content > * { animation: admFadeIn .22s ease; }
 `;
 
-
+/* ── Dashboard Component ────────────────────────────────────────────────── */
 export default function AdminDashboard() {
   const navigate     = useNavigate();
   const location     = useLocation();
@@ -426,7 +426,7 @@ export default function AdminDashboard() {
     return location.pathname.startsWith(`${base}/${path}`);
   }
 
-  const subKey    = location.pathname.replace('/admin-dashboard', '').replace(/^\
+  const subKey    = location.pathname.replace('/admin-dashboard', '').replace(/^\//, '');
   const pageTitle = NAV_ALL.find(n => isActive(n.path, n.exact))?.label || 'Dashboard';
 
   return (
@@ -434,13 +434,13 @@ export default function AdminDashboard() {
       <Helmet><title>{pageTitle} – PlantripOnline Admin</title></Helmet>
       <style>{CSS}</style>
 
-      
+      {/* Mobile overlay */}
       {mobileOpen && <div className="adm-overlay" onClick={() => setMobileOpen(false)} />}
 
-      
+      {/* ── SIDEBAR ── */}
       <aside className={`adm-sidebar${collapsed ? ' collapsed' : ''}${mobileOpen ? ' mobile-open' : ''}`}>
 
-        
+        {/* Brand Header */}
         <Link to="/admin-dashboard" className="adm-brand-link" title={collapsed ? 'PlanTrip Admin' : undefined}>
           <div className="adm-brand-badge">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style={{ color: '#ffffff', transform: 'rotate(45deg)', transformOrigin: 'center' }}>
@@ -460,7 +460,7 @@ export default function AdminDashboard() {
           {collapsed && <span className="adm-tooltip">PlanTrip Admin</span>}
         </Link>
 
-        
+        {/* Nav */}
         <nav className="adm-nav">
           <div className="adm-nav-section">Main</div>
           {NAV_MAIN.map(item => (
@@ -490,7 +490,7 @@ export default function AdminDashboard() {
           </a>
         </nav>
 
-        
+        {/* User box → Profile */}
         <Link to="/admin-dashboard/profile" className="adm-user-box" aria-label="Profile">
           <div className="adm-avatar">{userName.charAt(0).toUpperCase()}</div>
           <div className="adm-user-info">
@@ -503,7 +503,7 @@ export default function AdminDashboard() {
           {collapsed && <span className="adm-tooltip">{userName} · Profile</span>}
         </Link>
 
-        
+        {/* Logout */}
         <button className="adm-logout-btn" onClick={handleLogout} aria-label="Logout">
           <Ico d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" size={17} />
           <span className="adm-nav-label">Logout</span>
@@ -511,10 +511,10 @@ export default function AdminDashboard() {
         </button>
       </aside>
 
-      
+      {/* ── MAIN ── */}
       <main className={`adm-main${collapsed ? ' collapsed' : ''}`}>
 
-        
+        {/* Topbar */}
         <header className="adm-topbar">
           <div className="adm-topbar-left">
             <button
@@ -550,7 +550,7 @@ export default function AdminDashboard() {
           </div>
 
           <div className="adm-topbar-right">
-            
+            {/* Notifications */}
             {notifCount > 0 && (
               <button className="adm-topbar-icon-btn" onClick={() => navigate('/admin-dashboard/bookings')}
                 title={`${notifCount} pending item${notifCount > 1 ? 's' : ''}`}>
@@ -575,7 +575,7 @@ export default function AdminDashboard() {
           </div>
         </header>
 
-        
+        {/* Panel content */}
         <div className="adm-content">
           <PanelErrorBoundary key={subKey}>
             {PANELS[subKey] ?? (

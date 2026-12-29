@@ -1,7 +1,7 @@
 import { thailandData } from './thailand';
 import { malaysiaData } from './malaysia';
 
-
+// Dummy data for countries without full data yet
 const dummyCountryData = (name, slug, flag, currency, heroTitle) => ({
   name,
   slug,

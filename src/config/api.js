@@ -1,8 +1,8 @@
 export const API_BASE_URL = 'https://backend.plantriponline.com';
 
-
-
-
+// ── 401 handler ───────────────────────────────────────────────────────────────
+// Called whenever any admin request gets a 401 Unauthorized response.
+// Clears local storage and redirects to /login.
 function handle401() {
   const hadToken = Boolean(localStorage.getItem('token'));
   ['token', 'userRole', 'userName', 'userEmail'].forEach(k => localStorage.removeItem(k));
@@ -11,15 +11,15 @@ function handle401() {
     path.startsWith('/admin-dashboard') ||
     path.startsWith('/user-dashboard') ||
     path.startsWith('/book-trip');
-  
+  // Only redirect to /login if the user is on a protected route
   if (isProtectedPath && !path.includes('/login')) {
     window.location.replace(hadToken ? '/login?session=expired' : '/login');
   }
 }
 
+// ── Helpers ───────────────────────────────────────────────────────────────────
 
-
-
+/** Standard public fetch — no auth token */
 export const apiFetch = async (endpoint, options = {}) => {
   const url = `${API_BASE_URL}${endpoint}`;
   return await fetch(url, {
@@ -32,7 +32,7 @@ export const apiFetch = async (endpoint, options = {}) => {
   });
 };
 
-
+/** Admin / authenticated fetch — injects Bearer token from localStorage */
 export const adminFetch = async (endpoint, options = {}) => {
   const token = localStorage.getItem('token');
   const url   = `${API_BASE_URL}${endpoint}`;
@@ -46,7 +46,7 @@ export const adminFetch = async (endpoint, options = {}) => {
     },
   });
 
-  
+  // Auto-logout on expired / invalid token
   if (res.status === 401) {
     handle401();
     throw new Error('Session expired. Please log in again.');
@@ -55,7 +55,7 @@ export const adminFetch = async (endpoint, options = {}) => {
   return res;
 };
 
-
+/** GET — returns parsed JSON or throws with message */
 export const adminGet = async (endpoint) => {
   const res = await adminFetch(endpoint);
   if (!res.ok) {
@@ -65,7 +65,7 @@ export const adminGet = async (endpoint) => {
   return res.json();
 };
 
-
+/** POST */
 export const adminPost = async (endpoint, body) => {
   const res = await adminFetch(endpoint, {
     method: 'POST',
@@ -78,7 +78,7 @@ export const adminPost = async (endpoint, body) => {
   return res.json();
 };
 
-
+/** PUT */
 export const adminPut = async (endpoint, body) => {
   const res = await adminFetch(endpoint, {
     method: 'PUT',
@@ -91,7 +91,7 @@ export const adminPut = async (endpoint, body) => {
   return res.json();
 };
 
-
+/** PATCH */
 export const adminPatch = async (endpoint, body) => {
   const res = await adminFetch(endpoint, {
     method: 'PATCH',
@@ -104,7 +104,7 @@ export const adminPatch = async (endpoint, body) => {
   return res.json();
 };
 
-
+/** DELETE */
 export const adminDelete = async (endpoint) => {
   const res = await adminFetch(endpoint, { method: 'DELETE' });
   if (!res.ok) {
@@ -114,7 +114,7 @@ export const adminDelete = async (endpoint) => {
   return res.json().catch(() => ({ success: true }));
 };
 
-
+/** Upload a file — sends multipart/form-data, returns { url: string } */
 export const adminUpload = async (file) => {
   const token = localStorage.getItem('token');
   const form = new FormData();
@@ -139,7 +139,7 @@ export const adminUpload = async (file) => {
   return res.json();
 };
 
-
+/** Public POST — for bookings, enquiries, promo validation (includes Bearer token if logged in) */
 export const publicPost = async (endpoint, body) => {
   const token = localStorage.getItem('token');
   const res = await apiFetch(endpoint, {

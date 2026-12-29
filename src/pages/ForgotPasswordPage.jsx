@@ -22,9 +22,9 @@ export default function ForgotPasswordPage() {
         <title>Forgot Password - PlantripOnline</title>
       </Helmet>
 
-      
+      {/* Embedded Styles */}
       <style>{`
-        
+        /* Back Button */
         .forgot-page .back-button {
             position: fixed;
             top: 20px;
@@ -58,7 +58,7 @@ export default function ForgotPasswordPage() {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
         }
 
-        
+        /* Homepage Background Integration */
         .forgot-page .homepage-background {
             position: fixed;
             top: 0;
@@ -335,7 +335,7 @@ export default function ForgotPasswordPage() {
             text-decoration: underline;
         }
 
-        
+        /* Success state styling */
         .forgot-page .success-state {
             text-align: center;
             opacity: 0;
@@ -405,12 +405,12 @@ export default function ForgotPasswordPage() {
         }
       `}</style>
 
-      
+      {/* Back Button */}
       <Link to="/login" className="back-button">
         ← Back to Login
       </Link>
       
-      
+      {/* Homepage Background */}
       <div className="homepage-background"></div>
       
       <div className="forgot-container">

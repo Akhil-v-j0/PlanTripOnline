@@ -1,19 +1,19 @@
-
-
-
-
-
-
-
-
-
-
-
+/**
+ * useCountryData — fetches a country's full data bundle from the real API.
+ * Falls back to the local static JS file if the API is unreachable.
+ *
+ * Usage:
+ *   const { data, loading, error } = useCountryData('thailand');
+ *
+ * The returned `data` shape mirrors the static data files:
+ *   { name, slug, flag, heroImage, heroTitle, tagline, description,
+ *     dayTours, destinations, hotels, tourPackages, transfers }
+ */
 import { useState, useEffect } from 'react';
 import { API_BASE_URL } from '../config/api';
 import { getCountryDefaultCurrency } from '../context/CurrencyContext';
 
-
+// ── Static fallback imports ──────────────────────────────────────────────────
 import { thailandData }  from '../data/thailand';
 import { malaysiaData }  from '../data/malaysia';
 
@@ -24,7 +24,7 @@ const STATIC_FALLBACKS = {
 
 function normaliseCountry(raw) {
   const countryCurrency = raw.currency || getCountryDefaultCurrency(raw.name || raw.slug);
-  
+  // Map API response fields to the shape the frontend components expect
   return {
     id:          raw.id,
     name:        raw.name,
@@ -167,7 +167,7 @@ export function useFreshDetailItem(endpoint, slug, fallbackItem, normaliser) {
           setLiveState({ slug, item: normaliser ? normaliser(item) : item });
         }
       } catch {
-        
+        // Silently keep context or route-state fallback if offline
       }
     }
 
@@ -206,12 +206,12 @@ export default function useCountryData(slug) {
       }
       try {
         const fetchOpts = { cache: 'no-store' };
-        
+        // 1️⃣ Try real API — GET /api/countries/{slug}
         const res = await fetch(`${API_BASE_URL}/api/countries/${slug}`, fetchOpts);
         if (!res.ok) throw new Error(`API ${res.status}`);
         const raw = await res.json();
 
-        
+        // 2️⃣ Fetch sub-resources in parallel
         const [tours, dests, hotels, pkgs, trfs] = await Promise.all([
           fetch(`${API_BASE_URL}/api/countries/${slug}/day-tours`, fetchOpts).then(r => r.json()).catch(() => []),
           fetch(`${API_BASE_URL}/api/countries/${slug}/destinations`, fetchOpts).then(r => r.json()).catch(() => []),
@@ -231,12 +231,12 @@ export default function useCountryData(slug) {
           }));
         }
       } catch {
-        
+        // 3️⃣ Fallback to static data (only overwrite if we don't already have live data)
         if (!silent) {
           const fallback = STATIC_FALLBACKS[slug];
           if (fallback && !cancelled) {
             setData(fallback);
-            setError(''); 
+            setError(''); // silent fallback — no user-visible error
           } else if (!cancelled) {
             setError(`Could not load data for "${slug}".`);
           }
@@ -248,7 +248,7 @@ export default function useCountryData(slug) {
 
     load(false);
 
-    
+    // Silently refresh when user switches back from another tab (e.g., Admin Dashboard)
     const onVisibility = () => {
       if (document.visibilityState === 'visible') {
         load(true);

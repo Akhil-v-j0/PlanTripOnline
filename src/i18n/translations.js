@@ -18,7 +18,7 @@ export const LANGUAGE_MAP = Object.fromEntries(LANGUAGES.map(l => [l.code, l]));
 
 export const TRANSLATIONS = {
   en: {
-    
+    // Header & Nav
     'nav.destinations': 'Destinations',
     'nav.dayTours': 'Day Tours',
     'nav.transfers': 'Transfers',
@@ -32,14 +32,14 @@ export const TRANSLATIONS = {
     'nav.signedInAs': 'Signed in as',
     'nav.exploring': 'Exploring',
 
-    
+    // Switcher
     'switcher.currency': 'Currency',
     'switcher.language': 'Language',
     'switcher.priorityCurrencies': 'Priority Currencies',
     'switcher.moreCurrencies': 'More Currencies',
     'switcher.selectLanguage': 'Select Language',
 
-    
+    // Hero
     'hero.mainHeading': 'Explore Your Dream Destinations',
     'hero.with': 'with',
     'hero.subheading': 'Tailored travel experiences across Southeast Asia, handcrafted by local experts',
@@ -47,7 +47,7 @@ export const TRANSLATIONS = {
     'hero.searchButton': 'Explore',
     'hero.popularDestinations': 'Popular Destinations',
 
-    
+    // Home Sections
     'home.explorePopular': 'Explore Popular',
     'home.destinationsWord': 'Destinations',
     'home.carouselSubtitle': 'Discover the most sought-after travel spots',
@@ -62,7 +62,7 @@ export const TRANSLATIONS = {
     'home.packagesCount': 'Packages',
     'home.planYourTrip': 'Plan Your Trip',
 
-    
+    // Footer
     'footer.description': 'Your trusted partner for unforgettable travel adventures. Explore, experience, and enjoy with us!',
     'footer.quickLinks': 'Quick Links',
     'footer.home': 'Home',
@@ -76,7 +76,7 @@ export const TRANSLATIONS = {
     'footer.terms': 'Terms of Service',
     'footer.cookies': 'Cookie Policy',
 
-    
+    // Common & Booking
     'common.bookNow': 'Book Now',
     'common.perAdult': '/adult',
     'common.perChild': '/child',

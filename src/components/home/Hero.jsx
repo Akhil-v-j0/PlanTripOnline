@@ -10,7 +10,7 @@ export default function Hero() {
   const { heroCountries } = useHomepageConfig();
   const { t } = useLanguage();
 
-  
+  // Only display countries toggled active/visible in the Admin Homepage manager
   const visibleCountries = heroCountries !== undefined ? heroCountries : featuredCountries;
 
   const handleSearch = (e) => {

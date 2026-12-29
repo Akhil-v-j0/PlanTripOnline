@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { apiFetch } from '../../config/api';
 import { useCurrency } from '../../context/CurrencyContext';
 
-
+/* ── Amenity emoji map ───────────────────────────────────────────── */
 const AMENITY_MAP = [
   ['wifi',        '📶'],
   ['pool',        '🏊'],
@@ -42,7 +42,7 @@ function amenityEmoji(name = '') {
   return hit ? hit[1] : '✓';
 }
 
-
+/* ── Star renderer ───────────────────────────────────────────────── */
 function Stars({ count = 0, max = 5 }) {
   const n = Math.min(Math.max(Math.round(count), 0), max);
   return (
@@ -53,7 +53,7 @@ function Stars({ count = 0, max = 5 }) {
   );
 }
 
-
+/* ── Badge tone helper ───────────────────────────────────────────── */
 function badgeStyle(badge = '') {
   const b = badge.toLowerCase();
   if (/(luxury|boutique|upscale|premium)/.test(b))
@@ -63,19 +63,19 @@ function badgeStyle(badge = '') {
   return { background: 'linear-gradient(135deg,#0b7fd1,#38bdf8)' };
 }
 
-
-
-
+/* ═══════════════════════════════════════════════════════════════════
+   HotelDetail — main component
+═══════════════════════════════════════════════════════════════════ */
 export default function HotelDetail() {
   const data = useOutletContext();
   const { country, hotelSlug } = useParams();
   const navigate = useNavigate();
   const { formatPrice } = useCurrency();
 
-  
+  /* ── 1. Try to find hotel in context data for instant render ── */
   const staticHotel = (data?.hotels || []).find(h => h.slug === hotelSlug || h.id === hotelSlug);
 
-  
+  /* ── 2. Always revalidate latest hotel details from API ── */
   const [liveState, setLiveState] = useState(null);
   const [errorState, setErrorState] = useState(null);
 
@@ -84,7 +84,7 @@ export default function HotelDetail() {
 
     async function fetchHotel() {
       try {
-        
+        // Try slug endpoint first, fall back to query param
         let res = await apiFetch(`/api/hotels/${hotelSlug}`, { cache: 'no-store' });
         if (!res.ok) {
           res = await apiFetch(`/api/hotels?slug=${hotelSlug}`, { cache: 'no-store' });
@@ -120,7 +120,7 @@ export default function HotelDetail() {
   const fetchError = !hotel && errorState?.slug === hotelSlug ? errorState.message : null;
   const loading = !hotel && !fetchError;
 
-  
+  /* ── Booking form state ── */
   const [checkIn,   setCheckIn]  = useState('');
   const [checkOut,  setCheckOut] = useState('');
   const [adults,    setAdults]   = useState(2);
@@ -143,7 +143,7 @@ export default function HotelDetail() {
     });
   }
 
-  
+  /* ── Loading spinner ── */
   if (loading) {
     return (
       <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center',
@@ -162,7 +162,7 @@ export default function HotelDetail() {
     );
   }
 
-  
+  /* ── Not found ── */
   if (!hotel || fetchError) {
     return (
       <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center',
@@ -199,7 +199,7 @@ export default function HotelDetail() {
         <meta name="description" content={hotel.description || `Book ${hotel.title} in ${hotel.location}.`} />
       </Helmet>
 
-      
+      {/* ── Global style ── */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
         .hd-page * { box-sizing:border-box; }
@@ -207,9 +207,9 @@ export default function HotelDetail() {
         @keyframes hdSpin { to{transform:rotate(360deg)} }
       `}</style>
 
-      
+      {/* ═══════════════ HERO ═══════════════ */}
       <section style={{ position: 'relative', height: '70vh', minHeight: 480, overflow: 'hidden' }}>
-        
+        {/* Background image */}
         {hotel.image ? (
           <img
             src={hotel.image}
@@ -222,10 +222,10 @@ export default function HotelDetail() {
           <div style={{ position: 'absolute', inset: 0,
             background: 'linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#0ea5e9 100%)' }} />
         )}
-        
+        {/* Overlay */}
         <div style={{ position: 'absolute', inset: 0, background: heroGradient }} />
 
-        
+        {/* Back button */}
         <button
           type="button"
           onClick={() => window.history.length > 1 ? navigate(-1) : navigate(`/${country}/hotels`)}
@@ -242,11 +242,11 @@ export default function HotelDetail() {
           ← Back to Hotels
         </button>
 
-        
+        {/* Hero content */}
         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 2,
           padding: '0 48px 44px', animation: 'hdHeroIn .7s ease' }}>
 
-          
+          {/* Badges row */}
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
             {hotel.badge && (
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6,
@@ -275,7 +275,7 @@ export default function HotelDetail() {
             )}
           </div>
 
-          
+          {/* Title */}
           <h1 style={{ fontSize: '3rem', fontWeight: 900, color: '#fff',
             letterSpacing: '-1.5px', lineHeight: 1.07,
             textShadow: '0 4px 24px rgba(0,0,0,.5)', margin: '0 0 18px',
@@ -283,7 +283,7 @@ export default function HotelDetail() {
             {hotel.title}
           </h1>
 
-          
+          {/* Stats strip */}
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
             {stars > 0 && (
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8,
@@ -321,14 +321,14 @@ export default function HotelDetail() {
           </div>
         </div>
 
-        
+        {/* Wave */}
         <svg style={{ position: 'absolute', left: 0, bottom: -1, width: '100%', height: 60 }}
           viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 30 C 360 5, 720 5, 1080 25 S 1320 55, 1440 20 L1440 60 L0 60 Z" fill="#f8fafc" />
         </svg>
       </section>
 
-      
+      {/* ═══════════════ INFO BAR ═══════════════ */}
       <div style={{ background: '#fff', borderBottom: '1px solid #f1f5f9',
         boxShadow: '0 2px 12px rgba(0,0,0,.05)' }}>
         <div style={{ maxWidth: 1180, margin: '0 auto', padding: '0 1.5rem',
@@ -357,14 +357,14 @@ export default function HotelDetail() {
         </div>
       </div>
 
-      
+      {/* ═══════════════ BODY ═══════════════ */}
       <div style={{ maxWidth: 1180, margin: '0 auto', padding: '44px 1.5rem 80px',
         display: 'grid', gridTemplateColumns: '1fr 380px', gap: 36, alignItems: 'start' }}>
 
-        
+        {/* ── LEFT COLUMN ── */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
 
-          
+          {/* Description */}
           {hotel.description && (
             <div style={{ background: '#fff', borderRadius: 20, padding: 36,
               boxShadow: '0 4px 20px rgba(0,0,0,.06)' }}>
@@ -378,7 +378,7 @@ export default function HotelDetail() {
             </div>
           )}
 
-          
+          {/* Amenities */}
           {hotel.amenities?.length > 0 && (
             <div style={{ background: '#fff', borderRadius: 20, padding: 36,
               boxShadow: '0 4px 20px rgba(0,0,0,.06)' }}>
@@ -403,7 +403,7 @@ export default function HotelDetail() {
             </div>
           )}
 
-          
+          {/* Quick facts / highlights */}
           <div style={{ background: '#fff', borderRadius: 20, padding: 36,
             boxShadow: '0 4px 20px rgba(0,0,0,.06)' }}>
             <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#1e293b',
@@ -428,13 +428,13 @@ export default function HotelDetail() {
           </div>
         </div>
 
-        
+        {/* ── RIGHT COLUMN: Booking CTA ── */}
         <div style={{ position: 'sticky', top: 88, display: 'flex',
           flexDirection: 'column', gap: 20 }}>
           <div style={{ background: '#fff', borderRadius: 20, padding: 28,
             boxShadow: '0 8px 30px rgba(0,0,0,.09)' }}>
 
-            
+            {/* Price header */}
             <div style={{ marginBottom: 6 }}>
               <div style={{ fontSize: '.72rem', fontWeight: 700, color: '#94a3b8',
                 textTransform: 'uppercase', letterSpacing: 1 }}>Starting From</div>
@@ -460,7 +460,7 @@ export default function HotelDetail() {
 
             <div style={{ height: 1, background: '#f1f5f9', margin: '20px 0' }} />
 
-            
+            {/* Date inputs */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                 <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
@@ -495,14 +495,14 @@ export default function HotelDetail() {
                 </label>
               </div>
 
-              
+              {/* Guests */}
               <div>
                 <div style={{ fontSize: '.72rem', fontWeight: 700, color: '#64748b',
                   textTransform: 'uppercase', letterSpacing: .5, marginBottom: 8 }}>
                   Guests
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-                  
+                  {/* Adults */}
                   <div style={{ background: '#f8fafc', borderRadius: 12, padding: '10px 14px',
                     display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span style={{ fontSize: '.78rem', fontWeight: 700, color: '#64748b' }}>Adults</span>
@@ -523,7 +523,7 @@ export default function HotelDetail() {
                           fontWeight: 700, color: '#1e293b', lineHeight: 1 }}>+</button>
                     </div>
                   </div>
-                  
+                  {/* Children */}
                   <div style={{ background: '#f8fafc', borderRadius: 12, padding: '10px 14px',
                     display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span style={{ fontSize: '.78rem', fontWeight: 700, color: '#64748b' }}>Children</span>
@@ -547,7 +547,7 @@ export default function HotelDetail() {
                 </div>
               </div>
 
-              
+              {/* CTA Buttons */}
               <button
                 type="button"
                 onClick={handleEnquire}
@@ -585,7 +585,7 @@ export default function HotelDetail() {
             </div>
           </div>
 
-          
+          {/* Trust badges */}
           <div style={{ background: '#fff', borderRadius: 16, padding: '20px 24px',
             boxShadow: '0 4px 16px rgba(0,0,0,.06)' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -605,11 +605,11 @@ export default function HotelDetail() {
         </div>
       </div>
 
-      
+      {/* ═══════════════ RESPONSIVE overrides via inline media trick ═══════════════ */}
       <style>{`
-        @media (max-width: 1024px) 
-
-
+        @media (max-width: 1024px) {
+          /* stack columns */
+        }
         @media (max-width: 768px) {
           section h1 { font-size: 2rem !important; }
           section > div:last-of-type { padding: 0 20px 30px !important; }

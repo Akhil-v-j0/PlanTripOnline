@@ -1,7 +1,7 @@
 import { useOutletContext, useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useCurrency } from '../../context/CurrencyContext';
-import '../../styles/home.css'; 
+import '../../styles/home.css'; // Reusing home styles for grids and hero
 import '../../styles/country.css';
 
 export default function CountryPage() {
@@ -9,7 +9,7 @@ export default function CountryPage() {
   const { country } = useParams();
   const { formatPrice } = useCurrency();
 
-  
+  // If no data, the layout will handle it, but just in case
   if (!data) return null;
 
   return (

@@ -13,24 +13,24 @@ import {
 import { featuredCountries } from '../../../data/global';
 
 export default function HomePageManager() {
-  
+  // Curation state (selected IDs/keys)
   const [curation, setCuration] = useState(getHomepageConfig);
-  const [activeTab, setActiveTab] = useState('hero'); 
+  const [activeTab, setActiveTab] = useState('hero'); // 'hero' | 'carousel' | 'tours'
   const [msg, setMsg] = useState('');
   const [saving, setSaving] = useState(false);
 
-  
+  // Loaded catalogs of existing items
   const [allCountries, setAllCountries] = useState(featuredCountries);
   const [allDestinations, setAllDestinations] = useState(getSeedDestinations);
   const [allDayTours, setAllDayTours] = useState(getSeedDayTours);
   const [loadingCatalog, setLoadingCatalog] = useState(true);
 
-  
+  // Search & filter states
   const [search, setSearch] = useState('');
   const [filterCountry, setFilterCountry] = useState('ALL');
-  const [filterStatus, setFilterStatus] = useState('ALL'); 
+  const [filterStatus, setFilterStatus] = useState('ALL'); // 'ALL' | 'ACTIVE' | 'INACTIVE'
 
-  
+  // Load existing records from backend + seeds on mount
   useEffect(() => {
     let mounted = true;
     setLoadingCatalog(true);
@@ -52,7 +52,7 @@ export default function HomePageManager() {
     return () => { mounted = false; };
   }, []);
 
-  
+  // Save handler
   function handleSave() {
     setSaving(true);
     const ok = saveHomepageConfig(curation);
@@ -67,7 +67,7 @@ export default function HomePageManager() {
     }, 200);
   }
 
-  
+  // Reset handler
   function handleReset() {
     if (!window.confirm('Reset homepage selections back to default settings?')) return;
     const defaults = resetHomepageConfig();
@@ -76,7 +76,7 @@ export default function HomePageManager() {
     setTimeout(() => setMsg(''), 3000);
   }
 
-  
+  // ── Hero Countries Selection ──────────────────────────────────────────────
   const heroCountrySlugSet = useMemo(() => {
     return new Set((curation.heroCountrySlugs || []).map(s => String(s).toLowerCase().trim()));
   }, [curation.heroCountrySlugs]);
@@ -108,7 +108,7 @@ export default function HomePageManager() {
     saveHomepageConfig(newConfig);
   }
 
-  
+  // ── Carousel Destinations Selection ───────────────────────────────────────
   const carouselDestKeySet = useMemo(() => {
     return new Set((curation.carouselDestKeys || []).map(k => String(k).toLowerCase().trim()));
   }, [curation.carouselDestKeys]);
@@ -127,7 +127,7 @@ export default function HomePageManager() {
     saveHomepageConfig(newConfig);
   }
 
-  
+  // ── Trending Day Tours Selection ──────────────────────────────────────────
   const trendingTourKeySet = useMemo(() => {
     return new Set((curation.trendingTourKeys || []).map(k => String(k).toLowerCase().trim()));
   }, [curation.trendingTourKeys]);
@@ -146,7 +146,7 @@ export default function HomePageManager() {
     saveHomepageConfig(newConfig);
   }
 
-  
+  // ── Filtered Catalog Lists ────────────────────────────────────────────────
   const filteredDestinations = useMemo(() => {
     const q = search.trim().toLowerCase();
     return allDestinations.filter(d => {
@@ -169,7 +169,7 @@ export default function HomePageManager() {
     });
   }, [allDayTours, search, filterCountry, filterStatus, trendingTourKeySet]);
 
-  
+  // Unique country names for filter tabs
   const destinationCountries = useMemo(() => {
     const set = new Set(allDestinations.map(d => d.country).filter(Boolean));
     return Array.from(set);
@@ -220,7 +220,7 @@ export default function HomePageManager() {
         }
       `}</style>
 
-      
+      {/* ── Top Header ──────────────────────────────────────────────────────── */}
       <div style={{
         background: '#fff',
         borderRadius: 20,
@@ -255,7 +255,7 @@ export default function HomePageManager() {
           </p>
         </div>
 
-        
+        {/* Global Action Buttons */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           <button
             onClick={() => window.open('/', '_blank')}
@@ -318,7 +318,7 @@ export default function HomePageManager() {
         </div>
       </div>
 
-      
+      {/* ── Status Message Toast ────────────────────────────────────────────── */}
       {msg && (
         <div style={{
           background: msg.includes('⚠️') ? '#fef2f2' : '#ecfdf5',
@@ -336,7 +336,7 @@ export default function HomePageManager() {
         </div>
       )}
 
-      
+      {/* ── Section Navigation Tabs ─────────────────────────────────────────── */}
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
         <button
           className={`hp-tab-btn ${activeTab === 'hero' ? 'active' : ''}`}
@@ -390,12 +390,12 @@ export default function HomePageManager() {
         </button>
       </div>
 
-      
-      
-      
+      {/* ─────────────────────────────────────────────────────────────────────── */}
+      {/* TAB 1: HERO "POPULAR DESTINATIONS" COUNTRY PILLS                       */}
+      {/* ─────────────────────────────────────────────────────────────────────── */}
       {activeTab === 'hero' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          
+          {/* Live Preview Bar */}
           <div style={{
             background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
             borderRadius: 18,
@@ -451,7 +451,7 @@ export default function HomePageManager() {
             </div>
           </div>
 
-          
+          {/* Table / List of Existing Countries */}
           <div style={{
             background: '#fff',
             borderRadius: 20,
@@ -596,12 +596,12 @@ export default function HomePageManager() {
         </div>
       )}
 
-      
-      
-      
+      {/* ─────────────────────────────────────────────────────────────────────── */}
+      {/* TAB 2: POPULAR DESTINATIONS 3D CAROUSEL                                */}
+      {/* ─────────────────────────────────────────────────────────────────────── */}
       {activeTab === 'carousel' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          
+          {/* Header Summary & Indicator */}
           <div style={{
             background: '#fff',
             borderRadius: 18,
@@ -645,7 +645,7 @@ export default function HomePageManager() {
             </div>
           </div>
 
-          
+          {/* Filters Bar */}
           <div style={{
             background: '#fff',
             borderRadius: 16,
@@ -673,7 +673,7 @@ export default function HomePageManager() {
               }}
             />
 
-            
+            {/* Country Filter */}
             <select
               value={filterCountry}
               onChange={e => setFilterCountry(e.target.value)}
@@ -694,7 +694,7 @@ export default function HomePageManager() {
               ))}
             </select>
 
-            
+            {/* Status Filter */}
             <select
               value={filterStatus}
               onChange={e => setFilterStatus(e.target.value)}
@@ -715,7 +715,7 @@ export default function HomePageManager() {
             </select>
           </div>
 
-          
+          {/* Destinations Table */}
           <div style={{
             background: '#fff',
             borderRadius: 20,
@@ -836,12 +836,12 @@ export default function HomePageManager() {
         </div>
       )}
 
-      
-      
-      
+      {/* ─────────────────────────────────────────────────────────────────────── */}
+      {/* TAB 3: TRENDING DAY TOURS                                              */}
+      {/* ─────────────────────────────────────────────────────────────────────── */}
       {activeTab === 'tours' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          
+          {/* Header Summary & Indicator */}
           <div style={{
             background: '#fff',
             borderRadius: 18,
@@ -885,7 +885,7 @@ export default function HomePageManager() {
             </div>
           </div>
 
-          
+          {/* Filters Bar */}
           <div style={{
             background: '#fff',
             borderRadius: 16,
@@ -913,7 +913,7 @@ export default function HomePageManager() {
               }}
             />
 
-            
+            {/* Country Filter */}
             <select
               value={filterCountry}
               onChange={e => setFilterCountry(e.target.value)}
@@ -934,7 +934,7 @@ export default function HomePageManager() {
               ))}
             </select>
 
-            
+            {/* Status Filter */}
             <select
               value={filterStatus}
               onChange={e => setFilterStatus(e.target.value)}
@@ -955,7 +955,7 @@ export default function HomePageManager() {
             </select>
           </div>
 
-          
+          {/* Tours Table */}
           <div style={{
             background: '#fff',
             borderRadius: 20,

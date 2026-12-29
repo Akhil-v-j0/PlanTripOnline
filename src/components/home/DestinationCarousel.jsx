@@ -11,7 +11,7 @@ export default function DestinationCarousel() {
   const { formatPrice } = useCurrency();
   const { t } = useLanguage();
   
-  
+  // Use live destinations from Admin curation
   const destinations = carouselDestinations !== undefined ? carouselDestinations : homeDestinations;
 
   if (!destinations || destinations.length === 0) return null;

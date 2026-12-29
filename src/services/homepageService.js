@@ -1,14 +1,14 @@
-
-
-
-
-
-
-
-
-
-
-
+/**
+ * homepageService.js
+ * Manages public Homepage curation by selecting/toggling EXISTING items
+ * from the database and system catalogue:
+ * 
+ * 1. Hero "Popular Destinations" Country Pills ([Thailand] [Malaysia] [India])
+ * 2. Popular Destinations 3D Carousel Cards
+ * 3. Trending Day Tours Grid Cards
+ *
+ * Persists selected IDs / slugs in localStorage and dispatches reactive events.
+ */
 
 import { useState, useEffect } from 'react';
 import { featuredCountries } from '../data/global';
@@ -20,7 +20,7 @@ import { adminGet } from '../config/api';
 const STORAGE_KEY = 'plantrip_homepage_curation_v2';
 const EVENT_NAME = 'plantrip_homepage_changed';
 
-
+// ── Default Curations (picked from existing seeds) ──────────────────────────
 export const DEFAULT_CURATION = {
   heroCountrySlugs: ['thailand', 'malaysia', 'india'],
   carouselDestKeys: [
@@ -43,11 +43,11 @@ export const DEFAULT_CURATION = {
   ],
 };
 
+// ── Master Catalog Builders (Combines Seed Data & Live API) ─────────────────
 
-
-
-
-
+/**
+ * Normalizes a destination record into a consistent shape
+ */
 function normalizeDest(d, fallbackCountry = '') {
   const name = d.name || d.title || '';
   const country = d.country?.name || d.country || fallbackCountry || 'Southeast Asia';
@@ -72,9 +72,9 @@ function normalizeDest(d, fallbackCountry = '') {
   };
 }
 
-
-
-
+/**
+ * Normalizes a tour record into a consistent shape
+ */
 function normalizeTour(t, fallbackCountry = '') {
   const title = t.title || t.name || '';
   const country = t.country?.name || t.country || fallbackCountry || 'Southeast Asia';
@@ -100,9 +100,9 @@ function normalizeTour(t, fallbackCountry = '') {
   };
 }
 
-
-
-
+/**
+ * Collects all seed destinations into a single deduplicated list
+ */
 export function getSeedDestinations() {
   const map = new Map();
 
@@ -124,9 +124,9 @@ export function getSeedDestinations() {
   return Array.from(map.values());
 }
 
-
-
-
+/**
+ * Collects all seed day tours into a single deduplicated list
+ */
 export function getSeedDayTours() {
   const map = new Map();
 
@@ -148,13 +148,13 @@ export function getSeedDayTours() {
   return Array.from(map.values());
 }
 
-
-
-
+/**
+ * Load all existing countries from backend API + fallback seed data
+ */
 export async function loadAllExistingCountries() {
   const map = new Map();
 
-  
+  // Add default featured countries first
   featuredCountries.forEach(c => {
     const slug = (c.slug || c.name || '').toLowerCase().trim();
     map.set(slug, {
@@ -168,7 +168,7 @@ export async function loadAllExistingCountries() {
     });
   });
 
-  
+  // Fetch live countries from backend if authenticated
   if (localStorage.getItem('token')) {
     try {
       const res = await adminGet('/api/admin/countries');
@@ -186,23 +186,23 @@ export async function loadAllExistingCountries() {
         });
       });
     } catch {
-      
+      // Silently continue with seeds if offline or unauthenticated
     }
   }
 
   return Array.from(map.values());
 }
 
-
-
-
+/**
+ * Load all existing destinations from backend API + seed data
+ */
 export async function loadAllExistingDestinations() {
   const map = new Map();
 
-  
+  // Load seeds first
   getSeedDestinations().forEach(d => map.set(d.key, d));
 
-  
+  // Merge backend destinations if authenticated
   if (localStorage.getItem('token')) {
     try {
       const res = await adminGet('/api/admin/destinations');
@@ -212,23 +212,23 @@ export async function loadAllExistingDestinations() {
         map.set(norm.key, { ...map.get(norm.key), ...norm });
       });
     } catch {
-      
+      // Silently continue with seeds
     }
   }
 
   return Array.from(map.values());
 }
 
-
-
-
+/**
+ * Load all existing day tours from backend API + seed data
+ */
 export async function loadAllExistingDayTours() {
   const map = new Map();
 
-  
+  // Load seeds first
   getSeedDayTours().forEach(t => map.set(t.key, t));
 
-  
+  // Merge backend day tours if authenticated
   if (localStorage.getItem('token')) {
     try {
       const res = await adminGet('/api/admin/day-tours');
@@ -238,14 +238,14 @@ export async function loadAllExistingDayTours() {
         map.set(norm.key, { ...map.get(norm.key), ...norm });
       });
     } catch {
-      
+      // Silently continue with seeds
     }
   }
 
   return Array.from(map.values());
 }
 
-
+// ── Storage Operations ──────────────────────────────────────────────────────
 
 export function getHomepageConfig() {
   try {
@@ -302,17 +302,17 @@ export function resetHomepageConfig() {
   }
 }
 
+// ── Resolution for Public Views ─────────────────────────────────────────────
 
-
-
-
-
+/**
+ * Resolves active Hero Countries given selected slugs and available countries
+ */
 export function resolveActiveHeroCountries(slugs = DEFAULT_CURATION.heroCountrySlugs, all = featuredCountries) {
   if (!Array.isArray(slugs)) return featuredCountries;
   if (slugs.length === 0) return [];
   const resolved = [];
   
-  
+  // Keep order defined by slugs
   slugs.forEach(slug => {
     const match = all.find(c => (c.slug || c.name || '').toLowerCase().trim() === String(slug).toLowerCase().trim());
     if (match) {
@@ -323,9 +323,9 @@ export function resolveActiveHeroCountries(slugs = DEFAULT_CURATION.heroCountryS
   return resolved;
 }
 
-
-
-
+/**
+ * Resolves active Carousel Destinations given selected keys and available destinations
+ */
 export function resolveActiveCarouselDestinations(keys = DEFAULT_CURATION.carouselDestKeys, all = getSeedDestinations()) {
   if (!Array.isArray(keys)) return all.slice(0, 8);
   if (keys.length === 0) return [];
@@ -341,9 +341,9 @@ export function resolveActiveCarouselDestinations(keys = DEFAULT_CURATION.carous
   return resolved;
 }
 
-
-
-
+/**
+ * Resolves active Trending Tours given selected keys and available tours
+ */
 export function resolveActiveTrendingTours(keys = DEFAULT_CURATION.trendingTourKeys, all = getSeedDayTours()) {
   if (!Array.isArray(keys)) return all.slice(0, 6);
   if (keys.length === 0) return [];
@@ -359,7 +359,7 @@ export function resolveActiveTrendingTours(keys = DEFAULT_CURATION.trendingTourK
   return resolved;
 }
 
-
+// ── Reactive Hook for Consumers ─────────────────────────────────────────────
 
 export function useHomepageConfig() {
   const [curation, setCuration] = useState(getHomepageConfig);
@@ -367,7 +367,7 @@ export function useHomepageConfig() {
   const [destinationsMaster, setDestinationsMaster] = useState(getSeedDestinations);
   const [toursMaster, setToursMaster] = useState(getSeedDayTours);
 
-  
+  // Load masters asynchronously in background to include any new db entries
   useEffect(() => {
     let mounted = true;
 
@@ -384,7 +384,7 @@ export function useHomepageConfig() {
     return () => { mounted = false; };
   }, []);
 
-  
+  // Sync with localStorage updates across tabs/events
   useEffect(() => {
     function handleUpdate() {
       setCuration(getHomepageConfig());
@@ -397,7 +397,7 @@ export function useHomepageConfig() {
     };
   }, []);
 
-  
+  // Resolved public objects
   const heroCountries = resolveActiveHeroCountries(curation.heroCountrySlugs, countriesMaster);
   const carouselDestinations = resolveActiveCarouselDestinations(curation.carouselDestKeys, destinationsMaster);
   const trendingTours = resolveActiveTrendingTours(curation.trendingTourKeys, toursMaster);

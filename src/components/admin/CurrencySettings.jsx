@@ -164,7 +164,7 @@ export default function CurrencySettings() {
 
   return (
       <form onSubmit={handleSave} noValidate style={{ maxWidth: 960 }}>
-        
+        {/* Top Header with Simple Action Buttons */}
         <div style={{
           display: 'flex',
           justifyContent: 'space-between',
@@ -222,7 +222,7 @@ export default function CurrencySettings() {
           </div>
         </div>
 
-        
+        {/* Country Base Currency Tabs */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 10, marginBottom: 16 }}>
           {BASE_CURRENCIES.map(base => {
             const meta = BASE_META[base];

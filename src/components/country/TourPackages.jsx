@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
 
-
+/* ---------- tiny inline icon set ---------- */
 const PATHS = {
   search: 'M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-4.5-4.5',
   briefcase: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16',
@@ -76,7 +76,7 @@ export default function TourPackages() {
         .packages-page { background:#fafaf9; min-height:100vh; color:#1e293b; }
         .packages-page * { box-sizing:border-box; }
 
-        
+        /* ---------- HERO ---------- */
         .packages-page .pkg-hero { position:relative; color:#fff; overflow:hidden; padding:120px 1.5rem 120px; }
         .packages-page .pkg-hero-bg { position:absolute; inset:0; background-size:cover; background-position:center; }
         .packages-page .pkg-hero-bg::after { content:''; position:absolute; inset:0;
@@ -90,7 +90,7 @@ export default function TourPackages() {
         .packages-page .pkg-hero h1 svg { width:90px; height:22px; flex-shrink:0; }
         .packages-page .pkg-hero p { max-width:440px; font-size:1.05rem; line-height:1.55; color:rgba(255,255,255,.92); margin:0; }
 
-        
+        /* ---------- SEARCH BAR ---------- */
         .packages-page .pkg-search-wrap { position:relative; z-index:5; max-width:1000px; margin:-56px auto 0; padding:0 1.5rem; }
         .packages-page .pkg-search { background:#fff; border-radius:999px; padding:10px; display:flex; align-items:center; gap:12px;
           box-shadow:0 16px 44px rgba(15,23,42,.16); }
@@ -111,10 +111,10 @@ export default function TourPackages() {
           transition:transform .2s, box-shadow .2s; }
         .packages-page .pkg-search-btn:hover { transform:translateY(-2px); box-shadow:0 12px 26px rgba(255,122,0,.45); }
 
-        
+        /* ---------- SECTION ---------- */
         .packages-page .pkg-grid-section { max-width:1180px; margin:0 auto; padding:34px 1.5rem 80px; scroll-margin-top:90px; }
 
-        
+        /* ---------- FEATURED ---------- */
         .packages-page .pkg-featured { display:grid; grid-template-columns:1.1fr 1fr; background:#fff; border-radius:22px;
           overflow:hidden; box-shadow:0 8px 30px rgba(15,23,42,.08); margin-bottom:26px; min-height:300px; }
         .packages-page .pkg-featured-img { position:relative; overflow:hidden; }
@@ -146,7 +146,7 @@ export default function TourPackages() {
           box-shadow:0 8px 20px rgba(255,122,0,.35); transition:transform .2s, box-shadow .2s; white-space:nowrap; }
         .packages-page .pkg-cta:hover { transform:translateY(-2px); box-shadow:0 12px 26px rgba(255,122,0,.45); }
 
-        
+        /* ---------- CARDS (last row centered) ---------- */
         .packages-page .pkg-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:22px; }
         .packages-page .pkg-card { width:calc((100% - 44px) / 3); background:#fff; border-radius:18px; overflow:hidden;
           box-shadow:0 6px 22px rgba(15,23,42,.07); display:flex; flex-direction:column; transition:transform .3s, box-shadow .3s; }
@@ -171,13 +171,13 @@ export default function TourPackages() {
           box-shadow:0 6px 16px rgba(255,122,0,.3); transition:transform .2s, box-shadow .2s; }
         .packages-page .pkg-card-btn:hover { transform:translateY(-2px); box-shadow:0 10px 22px rgba(255,122,0,.42); }
 
-        
+        /* ---------- EMPTY ---------- */
         .packages-page .pkg-empty { text-align:center; padding:70px 20px; background:#fff; border-radius:20px; box-shadow:0 4px 20px rgba(0,0,0,.05); }
         .packages-page .pkg-empty h3 { font-size:1.8rem; margin:0 0 10px; }
         .packages-page .pkg-empty p { color:#64748b; margin:0 0 24px; font-size:1.05rem; }
         .packages-page .pkg-empty .pkg-cta { border:none; cursor:pointer; font-family:inherit; }
 
-        
+        /* ---------- RESPONSIVE ---------- */
         @media (max-width:1000px) { .packages-page .pkg-card { width:calc((100% - 22px) / 2); } }
         @media (max-width:860px) {
           .packages-page .pkg-hero { padding:105px 1.25rem 110px; }
@@ -195,7 +195,7 @@ export default function TourPackages() {
         }
       `}</style>
 
-      
+      {/* ---------- Hero ---------- */}
       <section className="pkg-hero">
         <div className="pkg-hero-bg" style={{ backgroundImage: `url(${data.heroImage})` }} />
         <div className="pkg-hero-inner">
@@ -215,7 +215,7 @@ export default function TourPackages() {
         </svg>
       </section>
 
-      
+      {/* ---------- Search bar ---------- */}
       <div className="pkg-search-wrap">
         <div className="pkg-search">
           <label className="pkg-search-field">
@@ -241,11 +241,11 @@ export default function TourPackages() {
         </div>
       </div>
 
-      
+      {/* ---------- Results ---------- */}
       <div className="pkg-grid-section" ref={resultsRef}>
         {featured ? (
           <>
-            
+            {/* Featured — first package */}
             <div className="pkg-featured">
               <div className="pkg-featured-img">
                 <img src={featured.image} alt={featured.title} />
@@ -272,7 +272,7 @@ export default function TourPackages() {
               </div>
             </div>
 
-            
+            {/* Rest of packages */}
             {rest.length > 0 && (
               <div className="pkg-grid">
                 {rest.map(pkg => (

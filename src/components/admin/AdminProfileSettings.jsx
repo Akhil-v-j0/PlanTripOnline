@@ -72,7 +72,7 @@ function StatusMsg({ msg }) {
   );
 }
 
-
+/* ── Profile Card ─────────────────────────────────────────────────────────── */
 function ProfileCard() {
   const [name,    setName]    = useState(localStorage.getItem('userName')  || '');
   const [saving,  setSaving]  = useState(false);
@@ -132,7 +132,7 @@ function ProfileCard() {
   );
 }
 
-
+/* ── Password Card ─────────────────────────────────────────────────────────── */
 function PasswordCard() {
   const [current,  setCurrent]  = useState('');
   const [newPw,    setNewPw]    = useState('');
@@ -196,7 +196,7 @@ function PasswordCard() {
   );
 }
 
-
+/* ── Main Export ──────────────────────────────────────────────────────────── */
 export default function AdminProfileSettings() {
   return (
     <div style={{ maxWidth: 900 }}>

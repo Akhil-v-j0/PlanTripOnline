@@ -75,7 +75,7 @@ export default function BookingCartDrawer() {
           fontFamily: "'Inter', system-ui, sans-serif",
         }}
       >
-        
+        {/* Header */}
         <div style={{
           padding: '18px 22px',
           borderBottom: '1px solid #e2e8f0',
@@ -115,7 +115,7 @@ export default function BookingCartDrawer() {
           </button>
         </div>
 
-        
+        {/* Body */}
         <div style={{ flex: 1, overflowY: 'auto', padding: 18, background: '#f8fafc' }}>
           {items.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '60px 20px', color: '#64748b' }}>
@@ -248,7 +248,7 @@ export default function BookingCartDrawer() {
           )}
         </div>
 
-        
+        {/* Footer */}
         {items.length > 0 && (
           <div style={{
             padding: '16px 20px',

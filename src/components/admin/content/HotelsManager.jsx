@@ -9,7 +9,7 @@ import {
 import CurrencySelect from './CurrencySelect';
 import { getCountryDefaultCurrency } from '../../../context/CurrencyContext';
 
-
+/* ── CSV parser ───────────────────────────────────────────────────────────── */
 function parseCSV(text) {
   const lines = text.trim().split('\n');
   if (lines.length < 2) return [];

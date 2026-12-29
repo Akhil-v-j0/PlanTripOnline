@@ -30,7 +30,7 @@ export default function PlanTripPage() {
         <title>{destination || 'Destination'} – PlantripOnline</title>
       </Helmet>
 
-      
+      {/* Top Nav */}
       <div style={{
         background: 'white', borderBottom: '1px solid #e2e8f0',
         padding: '14px 40px', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
@@ -62,9 +62,9 @@ export default function PlanTripPage() {
 
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '28px 24px' }}>
 
-        
+        {/* ─── FULL-WIDTH MAIN CONTENT ─── */}
         <div>
-          
+          {/* Hero Image */}
           {image && (
             <div style={{ borderRadius: 18, overflow: 'hidden', marginBottom: 24, position: 'relative', height: 360, boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }}>
               <img src={image} alt={destination} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -95,7 +95,7 @@ export default function PlanTripPage() {
             </div>
           )}
 
-          
+          {/* Tab Navigation */}
           <div style={{
             background: 'white', borderRadius: 16,
             boxShadow: '0 2px 16px rgba(0,0,0,0.06)', overflow: 'hidden'
@@ -121,13 +121,13 @@ export default function PlanTripPage() {
               ))}
             </div>
 
-            
+            {/* Tab Content */}
             <div style={{ padding: '36px 40px' }}>
 
-              
+              {/* ── OVERVIEW TAB: Product Details ── */}
               {activeTab === 'overview' && (
                 <div>
-                  
+                  {/* About */}
                   <section style={{ marginBottom: 32 }}>
                     <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#1e293b', marginBottom: 12 }}>About This Destination</h2>
                     <p style={{ color: '#475569', lineHeight: 1.85, fontSize: '1rem' }}>
@@ -135,7 +135,7 @@ export default function PlanTripPage() {
                     </p>
                   </section>
 
-                  
+                  {/* Highlights */}
                   <section style={{ marginBottom: 32 }}>
                     <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#1e293b', marginBottom: 14 }}>Highlights</h2>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
@@ -151,7 +151,7 @@ export default function PlanTripPage() {
                     </div>
                   </section>
 
-                  
+                  {/* Quick Info */}
                   <section style={{ marginBottom: 32 }}>
                     <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#1e293b', marginBottom: 14 }}>Quick Info</h2>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 14 }}>
@@ -175,7 +175,7 @@ export default function PlanTripPage() {
                     </div>
                   </section>
 
-                  
+                  {/* What to Expect */}
                   <section style={{ marginBottom: 36 }}>
                     <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#1e293b', marginBottom: 16 }}>What to Expect</h2>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
@@ -201,7 +201,7 @@ export default function PlanTripPage() {
                     </div>
                   </section>
 
-                  
+                  {/* Bottom CTA Banner */}
                   <div style={{
                     background: 'linear-gradient(135deg, #0f172a, #1e293b)',
                     borderRadius: 14, padding: '26px 32px', display: 'flex',
@@ -227,7 +227,7 @@ export default function PlanTripPage() {
                 </div>
               )}
 
-              
+              {/* ── INCLUSIONS / EXCLUSIONS ── */}
               {activeTab === 'inclusions' && (
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
                   <div>
@@ -255,7 +255,7 @@ export default function PlanTripPage() {
                 </div>
               )}
 
-              
+              {/* ── ITINERARY ── */}
               {activeTab === 'itinerary' && (
                 <div>
                   <h2 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#1e293b', marginBottom: 20 }}>Day-by-Day Itinerary</h2>
@@ -284,7 +284,7 @@ export default function PlanTripPage() {
                 </div>
               )}
 
-              
+              {/* ── REVIEW ── */}
               {activeTab === 'review' && (
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 24, marginBottom: 28, padding: 20, background: '#fafafa', borderRadius: 12, border: '1px solid #f1f5f9' }}>

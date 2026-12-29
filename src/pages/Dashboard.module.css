@@ -402,7 +402,7 @@
   color: #ef4444;
 }
 
-
+/* Quick Actions */
 .welcomeCard {
   display: flex;
   justify-content: space-between;
@@ -447,7 +447,7 @@
   background: rgba(255, 255, 255, 0.2);
 }
 
-
+/* Dashboard Middle Section */
 .dashboardMiddleSection {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -514,7 +514,7 @@
   font-weight: 500;
 }
 
-
+/* Activity Feed */
 .activityList {
   display: flex;
   flex-direction: column;

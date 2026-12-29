@@ -8,7 +8,7 @@ import { useCart } from '../context/CartContext';
 import { getLoggedInUserProfile } from '../utils/userProfile';
 import CurrencyLanguageSwitcher from '../components/layout/CurrencyLanguageSwitcher';
 
-
+/* ── Child Age Popup ───────────────────────── */
 function ChildAgePopup({ onAdd, onClose }) {
   const [age, setAge] = useState('');
   const ref = useRef(null);
@@ -97,13 +97,14 @@ export default function BookingPage() {
   const [kids, setKids] = useState(() => {
     const p = prefill || firstCart?.formState || {};
     return Array.isArray(p.kids) ? p.kids : [];
-  });
+  });        // [{age}] — replaces form.children
   const [showKidPop, setShowKidPop] = useState(false);
-  const [bookingRef, setBookingRef] = useState('');
+  const [bookingRef, setBookingRef] = useState('');  // from backend
   const [promoApplied, setPromoApplied] = useState(false);
   const [promoDiscount, setPromoDiscount] = useState(0);
   const [promoError, setPromoError] = useState('');
   
+  // Checkout flow state: 'form' | 'payment' | 'success'
   const [currentStep, setCurrentStep] = useState('form');
   const [selectedGateway, setSelectedGateway] = useState('card');
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
@@ -133,7 +134,7 @@ export default function BookingPage() {
         ) / 100
       : Math.round(((adultCount * baseRatePerAdult) + (childCount * baseRatePerChild)) * 100) / 100;
     const discount = promoApplied ? convert(promoDiscount, 'USD', currency) : 0;
-    const taxes = Math.round((Math.max(0, subtotal - discount)) * 0.05 * 100) / 100;
+    const taxes = Math.round((Math.max(0, subtotal - discount)) * 0.05 * 100) / 100; // 5% service & tax
     const total = Math.round(Math.max(0, subtotal - discount + taxes) * 100) / 100;
     return { adultCount, childCount, subtotal, discount, taxes, total };
   }, [isCartCheckout, cartItems, form.adults, kids, baseRatePerAdult, baseRatePerChild, promoApplied, promoDiscount, convert, currency]);
@@ -185,6 +186,7 @@ export default function BookingPage() {
         const existing = JSON.parse(localStorage.getItem('plantrip_local_bookings_v1') || '[]');
         localStorage.setItem('plantrip_local_bookings_v1', JSON.stringify([localRecord, ...existing]));
       } catch {
+        // ignore storage errors
       }
       return { booking_reference: ref };
     }
@@ -322,7 +324,7 @@ export default function BookingPage() {
         <title>Reserve {destination || 'Your Trip'} – PlantripOnline</title>
       </Helmet>
 
-      
+      {/* Top Banner Navigation */}
       <header style={{
         background: 'rgba(15, 23, 42, 0.95)',
         backdropFilter: 'blur(16px)',
@@ -426,7 +428,7 @@ export default function BookingPage() {
         </div>
       </header>
 
-      
+      {/* Step Indicators */}
       <div style={{ background: '#0f172a', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', padding: '14px 0' }}>
         <div style={{ maxWidth: 1140, margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 32 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: currentStep === 'form' ? '#ff9500' : '#34d399', fontSize: '0.88rem', fontWeight: 700 }}>
@@ -481,7 +483,7 @@ export default function BookingPage() {
         </div>
       </div>
 
-      
+      {/* Main Container */}
       <main style={{ maxWidth: 1180, width: '100%', margin: '0 auto', padding: '32px 24px 32px', flex: 1 }}>
         {currentStep === 'success' && (
           <div style={{
@@ -549,7 +551,7 @@ export default function BookingPage() {
           </div>
         )}
 
-        
+        {/* ── STEP 2: PAYMENT GATEWAY SCREEN (ONLINE ONLY) ── */}
         {currentStep === 'payment' && (
           <div style={{ maxWidth: 860, margin: '0 auto' }}>
             <div style={{
@@ -559,7 +561,7 @@ export default function BookingPage() {
               boxShadow: '0 15px 45px rgba(0,0,0,0.2)',
               border: '1px solid #e2e8f0',
             }}>
-              
+              {/* Header */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 28, paddingBottom: 20, borderBottom: '1px solid #f1f5f9' }}>
                 <div>
                   <button
@@ -582,7 +584,7 @@ export default function BookingPage() {
                 </div>
               </div>
 
-              
+              {/* Gateway Tabs */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12, marginBottom: 28 }}>
                 {[
                   { id: 'card', name: 'Credit / Debit Card', icon: '💳', sub: 'Visa, Mastercard, Amex' },
@@ -613,7 +615,7 @@ export default function BookingPage() {
                 ))}
               </div>
 
-              
+              {/* Gateway Content Area */}
               <div style={{ background: '#f8fafc', borderRadius: 18, padding: '28px', border: '1px solid #e2e8f0', marginBottom: 28 }}>
                 {selectedGateway === 'card' && (
                   <div>
@@ -720,7 +722,7 @@ export default function BookingPage() {
                 )}
               </div>
 
-              
+              {/* Pay Button */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid #f1f5f9', paddingTop: 20 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#16a34a', fontSize: '0.86rem', fontWeight: 600 }}>
                   <span>🛡️</span> Zero cancellation fee & 100% money-back escrow
@@ -758,13 +760,13 @@ export default function BookingPage() {
           </div>
         )}
 
-        
+        {/* ── STEP 1: TRAVELER & TRIP BOOKING FORM ── */}
         {currentStep === 'form' && (
           <form onSubmit={handleFormSubmit} style={{ display: 'grid', gridTemplateColumns: '1.8fr 1.2fr', gap: 32, alignItems: 'start' }}>
-            
+            {/* Left Column: Form Blocks */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
               
-              
+              {/* Card 1: Primary Traveler */}
               <div style={cardStyle}>
                 <div style={cardHeaderStyle}>
                   <div style={{ ...iconBadgeStyle, background: 'linear-gradient(135deg, #eff6ff, #dbeafe)', color: '#2563eb' }}>
@@ -904,7 +906,7 @@ export default function BookingPage() {
                 </div>
               </div>
 
-              
+              {/* Card 2: Schedule & Pax */}
               <div style={cardStyle}>
                 <div style={cardHeaderStyle}>
                   <div style={{ ...iconBadgeStyle, background: 'linear-gradient(135deg, #fff7ed, #ffedd5)', color: '#ea580c' }}>
@@ -919,7 +921,7 @@ export default function BookingPage() {
                   </div>
                 </div>
 
-                
+                {/* Date Selection */}
                 <div style={{ marginBottom: 20 }}>
                   <label style={labelStyle}>Travel Date <R /></label>
                   <input
@@ -934,7 +936,7 @@ export default function BookingPage() {
                   />
                 </div>
 
-                
+                {/* Counter Steppers */}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 22 }}>
                   <div style={{ background: '#f8fafc', padding: '16px 18px', borderRadius: 14, border: '1px solid #e2e8f0' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
@@ -983,7 +985,7 @@ export default function BookingPage() {
                   </div>
                 </div>
 
-                
+                {/* Pickup and Drop Point */}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18, marginBottom: 20 }}>
                   <div>
                     <label style={labelStyle}>Pick-Up Location</label>
@@ -1022,7 +1024,7 @@ export default function BookingPage() {
                 </div>
               </div>
 
-              
+              {/* Card 3: Payment Preference */}
               <div style={cardStyle}>
                 <div style={cardHeaderStyle}>
                   <div style={{ ...iconBadgeStyle, background: 'linear-gradient(135deg, #f0fdf4, #dcfce7)', color: '#16a34a' }}>
@@ -1097,7 +1099,7 @@ export default function BookingPage() {
               </div>
             </div>
 
-            
+            {/* Right Column: Sticky Summary */}
             <div style={{
               position: 'sticky',
               top: '84px',
@@ -1107,7 +1109,7 @@ export default function BookingPage() {
               gap: 20
             }}>
               
-              
+              {/* Trip Overview Box */}
               <div style={{
                 background: 'white',
                 borderRadius: 20,
@@ -1145,7 +1147,7 @@ export default function BookingPage() {
                     </span>
                   </div>
 
-                  
+                  {/* Promo Input */}
                   <div style={{ marginBottom: 20 }}>
                     <div style={{ display: 'flex', gap: 8 }}>
                       <input
@@ -1184,7 +1186,7 @@ export default function BookingPage() {
                     )}
                   </div>
 
-                  
+                  {/* Price Breakdown */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 20 }}>
                     {isCartCheckout ? (
                       cartItems.map(item => (
@@ -1243,7 +1245,7 @@ export default function BookingPage() {
                     </div>
                   </div>
 
-                  
+                  {/* Submit Button */}
                   <button
                     type="submit"
                     style={{

@@ -7,7 +7,7 @@ import { useCart } from '../../context/CartContext';
 import { getLoggedInUserProfile } from '../../utils/userProfile';
 import { normaliseTour, useFreshDetailItem } from '../../hooks/useCountryData';
 
-
+/* ── Shared Child Age Popup ─────────────────────── */
 function ChildAgePopup({ onAdd, onClose }) {
   const [age, setAge] = useState('');
   const ref = useRef(null);
@@ -42,6 +42,7 @@ function ChildAgePopup({ onAdd, onClose }) {
 const COUNTRY_CODES = ['+91','+1','+44','+61','+65','+60','+66','+971','+81','+49','+33','+7'];
 const NATIONALITIES = ['India','USA','UK','Australia','Singapore','Malaysia','Thailand','UAE','China','Japan','Germany','France','Other'];
 
+// ---------- enrich tour with extra detail data ----------
 function enrichTour(tour) {
   if (!tour) return null;
   const adultPrice = tour.adultPrice || parseFloat(String(tour.price || '0').replace(/[^0-9.]/g, '')) || 0;
@@ -77,6 +78,7 @@ export default function TourDetail() {
   const navigate   = useNavigate();
   const location   = useLocation();
 
+  // Prefer fresh API/context data over route-history snapshot (location.state)
   const contextTour = (data.dayTours || []).find(t => t.id === tourSlug);
   const rawTour = useFreshDetailItem(
     tourSlug ? `/api/tours/${tourSlug}` : null,
@@ -89,7 +91,7 @@ export default function TourDetail() {
   const [activeTab, setActiveTab] = useState('overview');
   const [showBooking, setShowBooking] = useState(false);
   const [adults, setAdults]       = useState(2);
-  const [kids, setKids]           = useState([]);
+  const [kids, setKids]           = useState([]);  // [{age}]
   const [showKidPop, setShowKidPop] = useState(false);
   const [selDate, setSelDate]     = useState('');
   const [pickup, setPickup]       = useState('');
@@ -302,23 +304,23 @@ export default function TourDetail() {
       </Helmet>
 
       <style>{`
-        @import url('https:
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
         .td-page { background:#f8fafc; min-height:100vh; font-family:'Inter',system-ui,sans-serif; }
 
-        
+        /* back button */
         .td-back-btn { position:absolute; top:72px; left:48px; z-index:3; display:inline-flex; align-items:center; gap:7px; background:rgba(0,0,0,0.28); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,0.18); color:rgba(255,255,255,0.9); font-size:0.82rem; font-weight:600; cursor:pointer; padding:8px 18px; border-radius:50px; font-family:inherit; transition:all 0.2s; }
         .td-back-btn:hover { background:rgba(0,0,0,0.45); color:white; }
         .td-back-btn:hover .td-back-arrow { transform:translateX(-3px); }
         .td-back-arrow { transition:transform 0.2s; display:inline-block; }
         @media(max-width:768px) { .td-back-btn { left:20px; top:64px; } }
 
-        
+        /* ── Hero ── */
         .td-hero { position:relative; height:65vh; min-height:480px; overflow:hidden; }
         .td-hero-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(0.38); transform:scale(1.06); transition:transform 10s ease; }
         .td-hero:hover .td-hero-img { transform:scale(1.11); }
         .td-hero-overlay { position:absolute; inset:0; background:linear-gradient(160deg, rgba(0,0,0,0.08) 0%, rgba(15,23,42,0.3) 40%, rgba(15,23,42,0.92) 100%); }
 
-        
+        /* main content */
         .td-hero-content { position:absolute; bottom:0; left:0; right:0; z-index:2; padding:0 48px 40px; animation:tdHeroIn 0.7s ease; }
         @keyframes tdHeroIn { from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
 
@@ -328,7 +330,7 @@ export default function TourDetail() {
 
         .td-hero-content h1 { font-size:3.2rem; font-weight:900; color:white; letter-spacing:-2px; line-height:1.05; text-shadow:0 4px 24px rgba(0,0,0,0.5); margin-bottom:20px; max-width:780px; }
 
-        
+        /* stats strip */
         .td-hero-stats { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
         .td-hero-stat { display:inline-flex; align-items:center; gap:7px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.18); backdrop-filter:blur(10px); padding:8px 16px; border-radius:50px; font-size:0.82rem; font-weight:600; color:white; transition:background 0.2s; }
         .td-hero-stat:hover { background:rgba(255,255,255,0.18); }
@@ -337,7 +339,7 @@ export default function TourDetail() {
         .td-hero-stat.price { background:rgba(249,115,22,0.25); border-color:rgba(249,115,22,0.5); }
         .td-hero-stat.price strong { color:#fb923c; font-size:1rem; font-weight:900; }
 
-        
+        /* review stars */
         .td-star-filled { color:#fbbf24; }
         .td-star-empty  { color:rgba(255,255,255,0.3); }
 
@@ -348,7 +350,7 @@ export default function TourDetail() {
           .td-hero { height:55vh; min-height:400px; }
         }
 
-        
+        /* ── Tab bar ── */
         .td-tab-bar { background:white; border-bottom:2px solid #f1f5f9; position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(0,0,0,0.05); }
         .td-tab-inner { max-width:1280px; margin:0 auto; padding:0 1.5rem; display:flex; align-items:center; gap:4px; overflow-x:auto; scrollbar-width:none; }
         .td-tab-inner::-webkit-scrollbar { display:none; }
@@ -356,22 +358,22 @@ export default function TourDetail() {
         .td-tab-btn:hover { color:#f97316; }
         .td-tab-btn.active { color:#f97316; border-bottom-color:#f97316; }
 
-        
+        /* ── Layout ── */
         .td-body { max-width:1280px; margin:0 auto; padding:40px 1.5rem 80px; display:grid; grid-template-columns:1fr 400px; gap:36px; align-items:start; }
         @media(max-width:1024px) { .td-body { grid-template-columns:1fr; } }
 
-        
+        /* ── Content panels ── */
         .td-panel { background:white; border-radius:20px; padding:36px; box-shadow:0 4px 20px rgba(0,0,0,0.06); }
         .td-panel h2 { font-size:1.5rem; font-weight:800; color:#1e293b; margin-bottom:20px; }
         .td-panel p { color:#64748b; line-height:1.7; font-size:0.95rem; }
 
-        
+        /* inclusions */
         .td-inc-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
         @media(max-width:640px) { .td-inc-grid { grid-template-columns:1fr; } }
         .td-inc-item { background:#f8fafc; border-radius:10px; padding:12px 16px; font-size:0.88rem; color:#334155; font-weight:500; }
         .td-inc-item.ex { background:#fff1f2; color:#be123c; }
 
-        
+        /* itinerary */
         .td-itinerary { display:flex; flex-direction:column; gap:0; }
         .td-it-step { display:flex; gap:20px; padding-bottom:28px; position:relative; }
         .td-it-step::before { content:''; position:absolute; left:17px; top:36px; bottom:0; width:2px; background:#f1f5f9; }
@@ -381,7 +383,7 @@ export default function TourDetail() {
         .td-it-time { font-size:0.78rem; font-weight:700; color:#f97316; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
         .td-it-desc { font-size:0.9rem; color:#475569; line-height:1.6; }
 
-        
+        /* reviews */
         .td-reviews { display:flex; flex-direction:column; gap:16px; }
         .td-review-card { background:#f8fafc; border-radius:14px; padding:20px; }
         .td-review-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; flex-wrap:wrap; gap:8px; }
@@ -391,7 +393,7 @@ export default function TourDetail() {
         .td-review-date { font-size:0.78rem; color:#94a3b8; }
         .td-review-text { font-size:0.88rem; color:#64748b; line-height:1.6; }
 
-        
+        /* addons */
         .td-addons { display:flex; flex-direction:column; gap:12px; }
         .td-addon-row { display:flex; align-items:center; justify-content:space-between; background:#f8fafc; border-radius:12px; padding:16px 20px; cursor:pointer; border:2px solid transparent; transition:all 0.2s; }
         .td-addon-row.selected { border-color:#f97316; background:#fff7ed; }
@@ -401,7 +403,7 @@ export default function TourDetail() {
         .td-addon-label { font-weight:600; font-size:0.92rem; color:#1e293b; }
         .td-addon-price { font-weight:700; color:#f97316; font-size:0.9rem; }
 
-        
+        /* ── Sidebar booking card ── */
         .td-sidebar { display:flex; flex-direction:column; gap:20px; position:sticky; top:80px; }
         .td-rate-card { background:white; border-radius:20px; padding:28px; box-shadow:0 8px 30px rgba(0,0,0,0.08); }
         .td-rate-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
@@ -412,7 +414,7 @@ export default function TourDetail() {
         .td-rate-child span { color:#f97316; font-weight:700; }
         .td-rate-divider { height:1px; background:#f1f5f9; margin:20px 0; }
 
-        
+        /* ── Compact rate card (default sidebar) ── */
         .td-compact-card { background:white; border-radius:20px; padding:28px; box-shadow:0 8px 30px rgba(0,0,0,0.08); }
         .td-compact-features { display:flex; flex-direction:column; gap:8px; margin:16px 0 20px; }
         .td-compact-feature { display:flex; align-items:center; gap:8px; font-size:0.85rem; color:#475569; font-weight:500; }
@@ -421,7 +423,7 @@ export default function TourDetail() {
         .td-book-now-btn:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(249,115,22,0.45); }
         .td-guarantee { display:flex; align-items:center; gap:8px; justify-content:center; margin-top:14px; font-size:0.78rem; color:#94a3b8; font-weight:500; }
 
-        
+        /* ── Full-page booking overlay ── */
         .td-booking-overlay { position:fixed; inset:0; background:#f8fafc; z-index:200; overflow-y:auto; animation:slideInRight 0.3s ease; }
         @keyframes slideInRight { from { transform:translateX(60px); opacity:0; } to { transform:translateX(0); opacity:1; } }
         .td-booking-overlay-inner { max-width:720px; margin:0 auto; padding:24px 24px 80px; }
@@ -439,7 +441,7 @@ export default function TourDetail() {
         .td-booking-header-price .price-child { font-size:0.82rem; color:#64748b; margin-top:2px; }
         .td-booking-form-card { background:white; border-radius:20px; padding:28px; box-shadow:0 4px 20px rgba(0,0,0,0.07); }
 
-        
+        /* form fields */
         .td-form { display:flex; flex-direction:column; gap:14px; }
         .td-form-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
         .td-field { display:flex; flex-direction:column; gap:5px; }
@@ -454,7 +456,7 @@ export default function TourDetail() {
         .td-phone-row select { width:90px; flex-shrink:0; }
         .td-phone-row input  { flex:1; }
 
-        
+        /* pax counter */
         .td-pax-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
         .td-pax-box { background:#f8fafc; border-radius:12px; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; }
         .td-pax-label { font-size:0.78rem; font-weight:700; color:#64748b; text-transform:uppercase; }
@@ -463,7 +465,7 @@ export default function TourDetail() {
         .td-pax-btn:hover { border-color:#f97316; color:#f97316; }
         .td-pax-num { font-size:1rem; font-weight:800; color:#1e293b; min-width:18px; text-align:center; }
 
-        
+        /* promo */
         .td-promo-row { display:flex; gap:8px; }
         .td-promo-row input { flex:1; padding:10px 14px; border:1.5px solid #e2e8f0; border-radius:10px; font-size:0.88rem; outline:none; font-family:inherit; }
         .td-promo-row input:focus { border-color:#f97316; }
@@ -471,13 +473,13 @@ export default function TourDetail() {
         .td-promo-btn:hover { background:#ea580c; }
         .td-promo-success { font-size:0.78rem; color:#16a34a; font-weight:700; margin-top:4px; }
 
-        
+        /* price summary */
         .td-price-summary { background:#f8fafc; border-radius:14px; padding:18px; }
         .td-price-row { display:flex; justify-content:space-between; align-items:center; padding:5px 0; font-size:0.88rem; color:#64748b; }
         .td-price-row.total { border-top:2px solid #e2e8f0; margin-top:8px; padding-top:12px; font-size:1.1rem; font-weight:900; color:#1e293b; }
         .td-price-row.discount { color:#16a34a; font-weight:700; }
 
-        
+        /* action btns */
         .td-action-btns { display:flex; flex-direction:column; gap:10px; }
         .td-btn-online { background:linear-gradient(135deg,#f97316,#fb923c); color:white; padding:15px; border-radius:14px; font-size:0.95rem; font-weight:800; border:none; cursor:pointer; box-shadow:0 6px 20px rgba(249,115,22,0.35); transition:all 0.25s; width:100%; }
         .td-btn-online:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(249,115,22,0.45); }
@@ -485,12 +487,12 @@ export default function TourDetail() {
         .td-btn-offline:hover { border-color:#1e293b; background:#f8fafc; }
       `}</style>
 
-      
+      {/* ── Hero ── */}
       <div className="td-hero">
         <img src={tour.image} alt={tour.title} className="td-hero-img" />
         <div className="td-hero-overlay" />
 
-        
+        {/* Back button */}
         <button
           type="button"
           className="td-back-btn"
@@ -499,9 +501,9 @@ export default function TourDetail() {
           <span className="td-back-arrow">←</span> Back
         </button>
 
-        
+        {/* Bottom content */}
         <div className="td-hero-content">
-          
+          {/* Badges */}
           <div className="td-hero-badges">
             {tour.badge && (
               <span className="td-hero-badge-hot">🔥 {tour.badge}</span>
@@ -511,10 +513,10 @@ export default function TourDetail() {
             )}
           </div>
 
-          
+          {/* Title */}
           <h1>{tour.title}</h1>
 
-          
+          {/* Stats strip */}
           <div className="td-hero-stats">
             {tour.duration && (
               <div className="td-hero-stat">
@@ -543,7 +545,7 @@ export default function TourDetail() {
         </div>
       </div>
 
-      
+      {/* ── Tab bar ── */}
       <div className="td-tab-bar">
         <div className="td-tab-inner">
           {TABS.map(t => (
@@ -558,10 +560,10 @@ export default function TourDetail() {
         </div>
       </div>
 
-      
+      {/* ── Body ── */}
       <div className="td-body">
 
-        
+        {/* ── Left: content ── */}
         <div>
           {activeTab === 'overview' && (
             <div className="td-panel">
@@ -654,7 +656,7 @@ export default function TourDetail() {
           )}
         </div>
 
-        
+        {/* ── Right: booking sidebar ── */}
         <div className="td-sidebar">
           <div className="td-compact-card">
             <div className="td-rate-label">{t('common.displayRate')}</div>
@@ -696,19 +698,19 @@ export default function TourDetail() {
             <div className="td-guarantee">🔒 Free cancellation &nbsp;·&nbsp; Instant confirmation</div>
           </div>
         </div>
-      </div>
+      </div>{/* end td-body */}
 
-      
+      {/* ── Full-page booking overlay ── */}
       {showBooking && (
         <div className="td-booking-overlay">
           <div className="td-booking-overlay-inner">
 
-            
+            {/* Back button */}
             <button className="td-booking-back" onClick={() => setShowBooking(false)}>
               ← Back to Tour Details
             </button>
 
-            
+            {/* Tour summary header */}
             <div className="td-booking-header">
               <img src={tour.image} alt={tour.title} className="td-booking-header-img" />
               <div className="td-booking-header-info">
@@ -725,7 +727,7 @@ export default function TourDetail() {
               </div>
             </div>
 
-            
+            {/* Booking form */}
             <div className="td-booking-form-card">
               <h2 style={{ fontSize:'1.3rem', fontWeight:800, color:'#1e293b', marginBottom:24 }}>Complete Your Booking</h2>
               <form className="td-form" onSubmit={e => e.preventDefault()}>

@@ -17,7 +17,7 @@ export const CURRENCIES = [
 
 export const CURRENCY_MAP = Object.fromEntries(CURRENCIES.map(c => [c.code, c]));
 
-
+// Default USD reference rates used to seed initial matrix
 export const DEFAULT_CURRENCY_RATES = {
   USD: 1,
   INR: 84,
@@ -83,7 +83,7 @@ export function loadStoredMatrix() {
     if (rawMatrix) {
       return normalizeMatrix(JSON.parse(rawMatrix));
     }
-    
+    // Migrate legacy single-USD rates if present
     const rawLegacy = localStorage.getItem(LEGACY_RATES_STORAGE_KEY);
     if (rawLegacy) {
       const parsedLegacy = JSON.parse(rawLegacy);
@@ -102,9 +102,9 @@ export function saveStoredMatrix(matrix) {
   return normalized;
 }
 
-
-
-
+/**
+ * Maps a country name/slug to its default base currency.
+ */
 export function getCountryDefaultCurrency(countryNameOrSlug = '') {
   const key = String(countryNameOrSlug).toLowerCase().trim();
   if (key.includes('thailand')) return 'THB';
@@ -113,10 +113,10 @@ export function getCountryDefaultCurrency(countryNameOrSlug = '') {
   return 'USD';
 }
 
-
-
-
-
+/**
+ * Parses numeric amount and optional currency code from a raw price value
+ * (e.g. 120, "120", "USD 99", "RM 1,200", "₹4,500", "฿ 2,500", "$45").
+ */
 export function parsePriceValue(rawPrice, fallbackCurrency = 'USD') {
   if (typeof rawPrice === 'number') {
     return { amount: Number.isFinite(rawPrice) ? rawPrice : 0, currency: fallbackCurrency || 'USD' };
@@ -155,11 +155,11 @@ export function convertCurrencyAmount(
   if (from === to) return num;
 
   let converted;
-  
+  // Direct lookup if `from` is one of our configured base currencies (THB, MYR, INR, USD)
   if (matrix?.[from]?.[to]) {
     converted = num * matrix[from][to];
   } else if (matrix?.USD?.[from] && matrix?.USD?.[to]) {
-    
+    // Fallback cross-rate via USD if an uncommon source currency is used
     converted = (num / matrix.USD[from]) * matrix.USD[to];
   } else {
     const fromUsd = DEFAULT_CURRENCY_RATES[from] || 1;

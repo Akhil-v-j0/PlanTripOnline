@@ -39,7 +39,7 @@
 }
 
 .authLogo span {
-  color: #ff9800; 
+  color: #ff9800; /* Orange 'O' */
 }
 
 .authTitle {
@@ -74,7 +74,7 @@
 
 .authRight {
   flex: 1;
-  background-color: #3b4b5a; 
+  background-color: #3b4b5a; /* Dark blue/gray matching screenshot */
   display: flex;
   flex-direction: column;
   justify-content: center;

@@ -1,12 +1,12 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { adminGet } from '../config/api';
 
-
-
-
-
-
-
+/**
+ * useAdminApi — generic hook for single admin GET requests.
+ *
+ * @param {string|null} endpoint  — API path; pass null to skip.
+ * @param {any}         deps      — Extra value to trigger re-fetch.
+ */
 export function useAdminApi(endpoint, deps = null) {
   const [data,    setData]    = useState(null);
   const [loading, setLoading] = useState(!!endpoint);
@@ -24,7 +24,7 @@ export function useAdminApi(endpoint, deps = null) {
     } finally {
       setLoading(false);
     }
-  
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [endpoint, deps]);
 
   useEffect(() => { fetchData(); }, [fetchData]);
@@ -32,16 +32,16 @@ export function useAdminApi(endpoint, deps = null) {
   return { data, loading, error, refetch: fetchData };
 }
 
-
-
-
-
-
-
-
-
-
-
+/**
+ * useAdminList — paginated list hook with server-side filters.
+ *
+ * Usage:
+ *   const { data, loading, error, refetch } =
+ *     useAdminList('/api/admin/bookings', { status: '', per_page: 15 });
+ *
+ * Blank / null / undefined filter values are stripped before building the
+ * query string so the backend never receives empty params.
+ */
 export function useAdminList(endpoint, defaultFilters = {}) {
   const [filters, setFilters] = useState(defaultFilters);
   const [data,    setData]    = useState(null);
@@ -50,7 +50,7 @@ export function useAdminList(endpoint, defaultFilters = {}) {
   const abortRef = useRef(null);
 
   const fetchData = useCallback(async () => {
-    
+    // Cancel any previous in-flight request
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;

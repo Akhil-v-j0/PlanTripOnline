@@ -14,7 +14,7 @@ const BADGE_COLORS = {
   default:       '#64748b',
 };
 
-
+/* ───────── Small inline SVG icons ───────── */
 const Svg = ({ children, size = 18, fill = 'none', stroke = 'currentColor', sw = 1.8, ...rest }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke={stroke}
        strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...rest}>
@@ -53,7 +53,7 @@ const PinBadgeIcon = () => (
   <Svg size={14} fill="currentColor" stroke="none"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12zm0-9.2a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z" /></Svg>
 );
 
-
+/* Trust strip icons */
 const TrustCurated = () => (
   <Svg size={30} sw={1.5}>
     <rect x="4" y="5" width="16" height="15" rx="3" />
@@ -134,7 +134,7 @@ export default function DayTours() {
         .dt-page { background:#fff; min-height:100vh; font-family:'Inter',system-ui,sans-serif; color:#0f172a; }
         .dt-page h1, .dt-page h2, .dt-card-title { font-family:'Montserrat','Inter',sans-serif; }
 
-        
+        /* ───────── HERO ───────── */
         .dt-hero { position:relative; height:470px; overflow:hidden; background:#0f2a44; }
         .dt-hero-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 40%; }
         .dt-hero-overlay { position:absolute; inset:0;
@@ -155,7 +155,7 @@ export default function DayTours() {
         .dt-btn-ghost { background:rgba(255,255,255,0.06); color:#fff; border:1.5px solid rgba(255,255,255,0.75); }
         .dt-btn-ghost:hover { background:rgba(255,255,255,0.18); }
 
-        
+        /* ───────── SEARCH BAR ───────── */
         .dt-search { position:relative; z-index:10; max-width:1140px; margin:-44px auto 0; background:#fff; border-radius:22px; padding:9px; box-shadow:0 14px 44px rgba(15,23,42,0.16); display:flex; align-items:stretch; gap:10px; }
         .dt-search-fields { flex:1; display:flex; background:#f1f5f9; border-radius:14px; min-width:0; }
         .dt-field { flex:1; display:flex; align-items:center; gap:12px; padding:0 20px; min-height:54px; min-width:0; position:relative; }
@@ -168,13 +168,13 @@ export default function DayTours() {
         .dt-search-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:linear-gradient(135deg,#f97316,#fb923c); color:#fff; border:none; border-radius:14px; padding:0 34px; font-family:inherit; font-size:0.92rem; font-weight:700; cursor:pointer; white-space:nowrap; box-shadow:0 5px 16px rgba(249,115,22,0.35); transition:transform .2s; }
         .dt-search-btn:hover { transform:translateY(-1px); }
 
-        
+        /* ───────── TRUST STRIP ───────── */
         .dt-trust { max-width:1140px; margin:0 auto; padding:30px 24px 6px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
         .dt-trust-item { display:flex; align-items:center; gap:12px; color:#475569; flex:1; justify-content:center; }
         .dt-trust-item svg { color:#334155; flex-shrink:0; }
         .dt-trust-text { font-size:0.84rem; font-weight:500; color:#475569; white-space:nowrap; }
 
-        
+        /* ───────── SECTION ───────── */
         .dt-section { max-width:1216px; margin:0 auto; padding:34px 24px 80px; }
         .dt-section-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:26px; }
         .dt-title-wrap { position:relative; display:inline-block; }
@@ -183,7 +183,7 @@ export default function DayTours() {
         .dt-view-all { display:inline-flex; align-items:center; gap:6px; color:#f97316; font-size:0.84rem; font-weight:600; text-decoration:none; transition:gap .2s; }
         .dt-view-all:hover { gap:10px; }
 
-        
+        /* ───────── CARD GRID ───────── */
         .dt-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
 
         .dt-card { background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 4px 20px rgba(15,23,42,0.09); cursor:pointer; transition:transform .25s, box-shadow .25s; display:flex; flex-direction:column; }
@@ -215,12 +215,12 @@ export default function DayTours() {
         .dt-book { display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,#f97316,#fb923c); color:#fff; padding:8px 17px; border-radius:50px; font-size:0.78rem; font-weight:600; text-decoration:none; box-shadow:0 3px 10px rgba(249,115,22,0.3); white-space:nowrap; transition:transform .2s, box-shadow .2s; }
         .dt-book:hover { transform:translateY(-1px); box-shadow:0 6px 14px rgba(249,115,22,0.4); }
 
-        
+        /* Empty state */
         .dt-empty { text-align:center; padding:70px 24px; }
         .dt-empty h3 { font-family:'Montserrat','Inter',sans-serif; font-size:1.4rem; font-weight:800; margin:0 0 8px; }
         .dt-empty p { color:#64748b; margin:0 0 22px; }
 
-        
+        /* ───────── RESPONSIVE ───────── */
         @media (max-width:1024px) {
           .dt-grid { grid-template-columns:repeat(2, 1fr); }
           .dt-trust { flex-wrap:wrap; justify-content:center; }
@@ -246,7 +246,7 @@ export default function DayTours() {
         }
       `}</style>
 
-      
+      {/* ───────── HERO ───────── */}
       <section className="dt-hero">
         <img className="dt-hero-img" src={heroImage} alt={`${data.name} Day Tours`} />
         <div className="dt-hero-overlay" />
@@ -270,7 +270,7 @@ export default function DayTours() {
         </div>
       </section>
 
-      
+      {/* ───────── SEARCH BAR ───────── */}
       <div className="dt-search" role="search">
         <div className="dt-search-fields">
           <label className="dt-field has-chev">
@@ -299,7 +299,7 @@ export default function DayTours() {
               onFocus={e => {
                 e.target.type = 'date';
                 e.target.min = new Date().toISOString().split('T')[0];
-                try { e.target.showPicker?.(); } catch (_) {  }
+                try { e.target.showPicker?.(); } catch (_) { /* ignore */ }
               }}
               onBlur={e => { if (!e.target.value) e.target.type = 'text'; }}
               onChange={e => setSelDate(e.target.value)}
@@ -327,7 +327,7 @@ export default function DayTours() {
         </button>
       </div>
 
-      
+      {/* ───────── TRUST STRIP ───────── */}
       <div className="dt-trust">
         {TRUST.map(({ Icon, text }) => (
           <div key={text} className="dt-trust-item">
@@ -337,7 +337,7 @@ export default function DayTours() {
         ))}
       </div>
 
-      
+      {/* ───────── TOUR GRID ───────── */}
       <section className="dt-section" ref={gridRef}>
         <div className="dt-section-head">
           <div className="dt-title-wrap">

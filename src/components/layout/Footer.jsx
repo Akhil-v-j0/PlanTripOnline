@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { brandInfo, footerData, contactInfo, featuredCountries } from '../../data/global';
 import { useLanguage } from '../../context/LanguageContext';
 
-
+/* ---------- inline icons ---------- */
 function SocialIcon({ platform }) {
   const p = platform.toLowerCase();
   const common = { width: 20, height: 20, viewBox: '0 0 24 24', 'aria-hidden': true };
@@ -66,7 +66,7 @@ export default function Footer() {
           background-image:linear-gradient(180deg, #14263f 0%, #0b1a30 100%); color:#fff; }
         .footer *, .footer *::before, .footer *::after { box-sizing:border-box; }
 
-        
+        /* Mountain silhouette on the top edge */
         .footer .footer-mountains { position:absolute; left:0; bottom:calc(100% - 2px); width:100%; height:100px;
           display:block; pointer-events:none; }
         .footer .ridge-back  { fill:#3b5573; opacity:.55; }
@@ -75,7 +75,7 @@ export default function Footer() {
 
         .footer .footer-container { max-width:1180px; margin:0 auto; padding:40px 1.5rem 22px; }
 
-        
+        /* Grid: brand takes the free space, other columns fit their content */
         .footer .footer-grid { display:grid; grid-template-columns:minmax(220px,1fr) auto auto auto auto; align-items:stretch; }
         .footer .footer-section { padding:0 30px; }
         .footer .footer-section:first-child { padding-left:0; padding-right:40px; }
@@ -84,17 +84,17 @@ export default function Footer() {
 
         .footer h4 { font-size:1rem; font-weight:700; margin:4px 0 16px; color:#fff; }
 
-        
+        /* Brand */
         .footer .company h3 { font-size:1.7rem; font-weight:800; letter-spacing:-.5px; margin:0 0 12px; line-height:1.1; }
         .footer .brand-accent { color:#ff8a1f; }
         .footer .company-description { color:rgba(255,255,255,.82); font-size:.92rem; line-height:1.55; margin:0; max-width:280px; }
 
-        
+        /* Link lists */
         .footer .links-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
         .footer .links-list a, .footer .footer-bottom-links a { color:rgba(255,255,255,.85); text-decoration:none; font-size:.92rem; transition:color .2s; }
         .footer .links-list a:hover, .footer .footer-bottom-links a:hover { color:#ff9a2e; }
 
-        
+        /* Contact */
         .footer .contact-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
         .footer .contact-item { display:flex; align-items:center; gap:12px; }
         .footer .contact-icon { width:38px; height:38px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
@@ -102,12 +102,12 @@ export default function Footer() {
         .footer .contact-link { color:rgba(255,255,255,.9); text-decoration:none; font-size:.9rem; white-space:nowrap; transition:color .2s; }
         .footer .contact-link:hover { color:#ff9a2e; }
 
-        
+        /* Social */
         .footer .social-links { display:flex; gap:10px; flex-wrap:wrap; }
         .footer .social-link { width:38px; height:38px; display:flex; align-items:center; justify-content:center; border-radius:10px;
           background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.22); color:#fff; text-decoration:none; font-weight:700;
           transition:background .25s, border-color .25s, transform .25s, box-shadow .25s; }
-        
+        /* Per-platform brand colours on hover */
         .footer .social-link.facebook:hover  { background:#1877F2; border-color:#1877F2; box-shadow:0 6px 18px rgba(24,119,242,.5); transform:translateY(-3px); }
         .footer .social-link.instagram:hover { background:linear-gradient(135deg,#833ab4,#fd1d1d,#f7b733); border-color:transparent; box-shadow:0 6px 18px rgba(253,29,29,.45); transform:translateY(-3px); }
         .footer .social-link.youtube:hover   { background:#FF0000; border-color:#FF0000; box-shadow:0 6px 18px rgba(255,0,0,.5); transform:translateY(-3px); }
@@ -115,7 +115,7 @@ export default function Footer() {
         .footer .social-link.twitter:hover,
         .footer .social-link.x:hover         { background:#000; border-color:#555; box-shadow:0 6px 18px rgba(0,0,0,.55); transform:translateY(-3px); }
 
-        
+        /* Bottom bar */
         .footer .footer-bottom { margin-top:34px; border-top:1px solid rgba(255,255,255,.12); padding-top:18px; }
         .footer .footer-bottom-content { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
         .footer .copyright { color:rgba(255,255,255,.8); font-size:.85rem; }
@@ -123,7 +123,7 @@ export default function Footer() {
         .footer .footer-bottom-links a { font-size:.85rem; }
         .footer .separator { color:rgba(255,255,255,.55); }
 
-        
+        /* Responsive */
         @media (max-width:1000px) {
           .footer .footer-grid { grid-template-columns:repeat(2, minmax(0,1fr)); row-gap:34px; }
           .footer .footer-section, .footer .footer-section:first-child, .footer .footer-section:last-child { padding:0; }
@@ -139,7 +139,7 @@ export default function Footer() {
         }
       `}</style>
 
-      
+      {/* Mountain silhouette */}
       <svg className="footer-mountains" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
         <path className="ridge-front"
           d="M0 86 C120 70, 220 84, 340 74 S560 62, 680 76 S900 88, 1020 76 S1260 64, 1440 78 L1440 100 L0 100 Z" />
@@ -147,7 +147,7 @@ export default function Footer() {
 
       <div className="footer-container">
         <div className="footer-grid">
-          
+          {/* Brand */}
           <div className="footer-section company">
             <h3>
               <span className="brand-part1">{brandInfo.displayName.part1}</span>
@@ -157,7 +157,7 @@ export default function Footer() {
             <p className="company-description">{t('footer.description', footerData.description)}</p>
           </div>
 
-          
+          {/* Quick links */}
           <div className="footer-section quick-links">
             <h4>{t('footer.quickLinks')}</h4>
             <ul className="links-list">
@@ -167,7 +167,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          
+          {/* Destinations */}
           <div className="footer-section destinations">
             <h4>{t('footer.topDestinations')}</h4>
             <ul className="links-list">
@@ -179,7 +179,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          
+          {/* Contact */}
           <div className="footer-section contact">
             <h4>{t('footer.contactUs')}</h4>
             <ul className="contact-list">
@@ -194,7 +194,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          
+          {/* Social */}
           <div className="footer-section follow-us">
             <h4>{t('footer.followUs')}</h4>
             <div className="social-links">

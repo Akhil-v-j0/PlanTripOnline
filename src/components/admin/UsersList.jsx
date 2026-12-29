@@ -77,7 +77,7 @@ function UserPanel({ user, onClose, onUpdate }) {
         </div>
 
         <div style={{ padding:'24px' }}>
-          
+          {/* Avatar */}
           <div style={{ textAlign:'center', marginBottom:24 }}>
             <div style={{ width:64, height:64, borderRadius:'50%',
               background:'linear-gradient(135deg,#f97316,#fb923c)',
@@ -177,7 +177,7 @@ export default function UsersList() {
         </div>
       )}
 
-      
+      {/* Filter bar */}
       <div style={{ background:'#fff', borderRadius:16, padding:'16px 20px', boxShadow:'0 2px 8px rgba(0,0,0,.05)',
         display:'flex', gap:12, flexWrap:'wrap', alignItems:'center' }}>
         <input value={search} onChange={e => setSearch(e.target.value)}
@@ -199,7 +199,7 @@ export default function UsersList() {
         </button>
       </div>
 
-      
+      {/* Table */}
       <div style={{ background:'#fff', borderRadius:20, boxShadow:'0 2px 12px rgba(0,0,0,.06)', overflow:'hidden' }}>
         <div style={{ padding:'18px 24px', borderBottom:'1px solid #f1f5f9' }}>
           <h3 style={{ fontSize:'1rem', fontWeight:800, color:'#0f172a', margin:0 }}>

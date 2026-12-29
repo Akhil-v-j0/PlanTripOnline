@@ -24,7 +24,7 @@ const DEFAULT_PICKUPS = {
 };
 const LOCATIONS = Object.keys(DEFAULT_PICKUPS);
 
-
+/* ─── Child Age Popup ─────────────────────────────────────── */
 function ChildAgePopup({ onAdd, onClose }) {
   const [age, setAge] = useState('');
   const ref = useRef(null);
@@ -56,6 +56,7 @@ function ChildAgePopup({ onAdd, onClose }) {
   );
 }
 
+/* ─── Main ────────────────────────────────────────────────── */
 export default function TransferDetail() {
   const data           = useOutletContext();
   const { transferSlug } = useParams();
@@ -72,18 +73,20 @@ export default function TransferDetail() {
     normaliseTrf
   );
 
+  /* personal */
   const [fullName,    setFullName]    = useState('');
   const [cc,          setCC]          = useState('+91');
   const [whatsapp,    setWhatsapp]    = useState('');
   const [email,       setEmail]       = useState('');
 
+  /* trip */
   const [startDest,   setStartDest]  = useState(raw?.from?.split(' ')[0] || LOCATIONS[0]);
   const [endDest,     setEndDest]    = useState(raw?.to?.split(' ')[0]   || LOCATIONS[1]);
   const [pickup,      setPickup]     = useState('');
   const [dropPt,      setDropPt]     = useState('');
   const [vehicle,     setVehicle]    = useState(raw?.vehicles?.[0] || 'Sedan');
   const [adults,      setAdults]     = useState(2);
-  const [kids,        setKids]       = useState([]);
+  const [kids,        setKids]       = useState([]);   // [{age}]
   const [showKidPop,  setShowKidPop] = useState(false);
   const [selDate,     setDate]       = useState('');
   const [flightNo,    setFlightNo]   = useState('');
@@ -224,6 +227,7 @@ export default function TransferDetail() {
       await publicPost('/api/promo-codes/validate', { code: promo.trim().toUpperCase() });
       setPromoOk(true);
     } catch {
+      // fallback to static codes
       const staticOk = ['PLANTRIP10','SAVE10','WELCOME'].includes(promo.trim().toUpperCase());
       setPromoOk(staticOk);
       if (!staticOk) setPromoErr('Invalid or expired promo code');
@@ -278,6 +282,7 @@ export default function TransferDetail() {
           _localOnly: true,
         }, ...existing]));
       } catch {
+        // ignore storage errors
       }
     }
     setShowConfirm(true);
@@ -319,12 +324,12 @@ export default function TransferDetail() {
       </Helmet>
 
       <style>{`
-        @import url('https:
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-        
+        /* ── Base ───────────────────────────────────── */
         .td2-page { font-family:'Inter',system-ui,sans-serif; background:#f0f4f8; min-height:100vh; }
 
-        
+        /* ── Hero ───────────────────────────────────── */
         .td2-hero { position:relative; height:52vh; min-height:340px; overflow:hidden; }
         .td2-hero-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
           filter:brightness(.38); transform:scale(1.06); transition:transform 10s ease; }
@@ -361,12 +366,12 @@ export default function TransferDetail() {
         .td2-rpill-price { background:rgba(249,115,22,.28); border-color:rgba(249,115,22,.55); }
         .td2-rpill-price strong { color:#fb923c; font-size:.95rem; font-weight:900; }
 
-        
+        /* ── Layout ─────────────────────────────────── */
         .td2-wrap { max-width:1120px; margin:0 auto; padding:40px 1.5rem 100px;
           display:grid; grid-template-columns:1fr 370px; gap:28px; align-items:start; }
         @media(max-width:1060px){ .td2-wrap { grid-template-columns:1fr; } }
 
-        
+        /* ── Form card ──────────────────────────────── */
         .td2-card { background:#fff; border-radius:24px; padding:36px;
           box-shadow:0 4px 24px rgba(0,0,0,.07); }
 
@@ -395,14 +400,14 @@ export default function TransferDetail() {
         .td2-field.err .td2-select { border-color:#ef4444; }
         .td2-err-msg { font-size:.7rem; color:#ef4444; font-weight:700; }
 
-        
+        /* whatsapp */
         .td2-wa { display:flex; gap:8px; }
         .td2-wa-cc { flex:0 0 86px; padding:12px 8px; border:1.5px solid #e2e8f0;
           border-radius:12px; font-size:.85rem; font-weight:600; color:#0f172a;
           outline:none; background:#fff; font-family:inherit; transition:border-color .2s; }
         .td2-wa-cc:focus { border-color:#f97316; }
 
-        
+        /* vehicle */
         .td2-vehicles { display:flex; gap:10px; flex-wrap:wrap; }
         .td2-veh { display:flex; flex-direction:column; align-items:center; gap:3px;
           padding:12px 18px; border:2px solid #e2e8f0; border-radius:14px;
@@ -416,7 +421,7 @@ export default function TransferDetail() {
         .td2-veh:hover { border-color:#f97316; }
         .td2-veh-price { font-size:.68rem; color:#f97316; font-weight:700; }
 
-        
+        /* pax */
         .td2-pax-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
         @media(max-width:600px){ .td2-pax-grid { grid-template-columns:1fr; } }
 
@@ -430,7 +435,7 @@ export default function TransferDetail() {
         .td2-pax-btn:hover { border-color:#f97316; color:#f97316; background:#fff7ed; }
         .td2-pax-num { font-size:1.1rem; font-weight:900; color:#0f172a; min-width:20px; text-align:center; }
 
-        
+        /* children box */
         .td2-kids-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
         .td2-kids-add { width:30px; height:30px; border-radius:9px; border:2px solid #f97316;
           background:#fff; font-size:1.15rem; font-weight:700; cursor:pointer; color:#f97316;
@@ -446,7 +451,7 @@ export default function TransferDetail() {
         .td2-kid-x:hover { color:#dc2626; }
         .td2-kids-empty { font-size:.75rem; color:#94a3b8; font-style:italic; }
 
-        
+        /* ── Child popup ────────────────────────────── */
         .td2-popup-bg { position:fixed; inset:0; z-index:1000;
           display:flex; align-items:center; justify-content:center;
           background:rgba(15,23,42,.38); backdrop-filter:blur(5px); }
@@ -474,10 +479,10 @@ export default function TransferDetail() {
         .td2-popup-confirm:disabled { opacity:.42; cursor:not-allowed; box-shadow:none; }
         .td2-popup-confirm:not(:disabled):hover { background:linear-gradient(135deg,#ea580c,#f97316); }
 
-        
+        /* ── Divider ────────────────────────────────── */
         .td2-hr { height:1px; background:#f1f5f9; margin:8px 0; }
 
-        
+        /* ── Price sidebar ──────────────────────────── */
         .td2-side { position:sticky; top:84px; display:flex; flex-direction:column; gap:16px; }
 
         .td2-price-card { background:#fff; border-radius:24px; padding:28px;
@@ -510,7 +515,7 @@ export default function TransferDetail() {
         .td2-trust { display:flex; align-items:center; justify-content:center; gap:6px;
           margin-top:14px; font-size:.74rem; color:#94a3b8; }
 
-        
+        /* info card */
         .td2-info-card { background:#fff; border-radius:20px; padding:22px;
           box-shadow:0 4px 16px rgba(0,0,0,.07); }
         .td2-info-title { font-size:.78rem; font-weight:800; color:#0f172a;
@@ -521,7 +526,7 @@ export default function TransferDetail() {
         .td2-info-icon { font-size:1.1rem; width:28px; text-align:center; flex-shrink:0; }
         .td2-info-text { font-size:.82rem; color:#475569; font-weight:500; }
 
-        
+        /* promo */
         .td2-promo-row { display:flex; gap:8px; }
         .td2-promo-inp { flex:1; padding:11px 14px; border:1.5px solid #e2e8f0;
           border-radius:12px; font-size:.88rem; outline:none; font-family:inherit;
@@ -545,34 +550,34 @@ export default function TransferDetail() {
 
       {showKidPop && <ChildAgePopup onAdd={a => { setKids(k => [...k, {age:a}]); setShowKidPop(false); }} onClose={() => setShowKidPop(false)} />}
 
-      
+      {/* ── OFFLINE CONFIRMATION OVERLAY ─────────────────────── */}
       {showConfirm && (
         <div style={{ position:'fixed', inset:0, zIndex:500, background:'#f0f4f8', overflowY:'auto', fontFamily:"'Inter',system-ui,sans-serif", animation:'td2ConfIn .35s ease' }}>
           <style>{`@keyframes td2ConfIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}`}</style>
           <div style={{ maxWidth:620, margin:'0 auto', padding:'40px 24px 80px' }}>
 
-            
+            {/* Close */}
             <button type="button" onClick={() => setShowConfirm(false)}
               style={{ display:'inline-flex', alignItems:'center', gap:7, background:'none', border:'none', color:'#64748b', fontSize:'.88rem', fontWeight:600, cursor:'pointer', marginBottom:28, fontFamily:'inherit' }}>
               ← Edit Booking
             </button>
 
-            
+            {/* Success card */}
             <div style={{ background:'#fff', borderRadius:24, padding:'36px 32px', boxShadow:'0 8px 40px rgba(0,0,0,.1)', marginBottom:20 }}>
-              
+              {/* Animated tick */}
               <div style={{ textAlign:'center', marginBottom:24 }}>
                 <div style={{ width:72, height:72, borderRadius:'50%', background:'linear-gradient(135deg,#22c55e,#16a34a)', display:'inline-flex', alignItems:'center', justifyContent:'center', boxShadow:'0 8px 24px rgba(34,197,94,.35)', fontSize:'2rem', animation:'td2ConfIn .4s .1s both' }}>✓</div>
               </div>
               <h2 style={{ textAlign:'center', fontSize:'1.5rem', fontWeight:900, color:'#0f172a', margin:'0 0 6px' }}>Booking Request Sent!</h2>
               <p style={{ textAlign:'center', color:'#64748b', fontSize:'.9rem', margin:'0 0 28px' }}>Our team will contact you within <strong>2–4 hours</strong> to confirm your booking.</p>
 
-              
+              {/* Ref badge */}
               <div style={{ background:'#f8fafc', border:'1.5px dashed #cbd5e1', borderRadius:14, padding:'14px 20px', textAlign:'center', marginBottom:28 }}>
                 <div style={{ fontSize:'.72rem', color:'#94a3b8', fontWeight:700, letterSpacing:'1px', textTransform:'uppercase', marginBottom:4 }}>Booking Reference</div>
                 <div style={{ fontSize:'1.4rem', fontWeight:900, color:'#f97316', letterSpacing:2, fontFamily:'monospace' }}>{bookingRef || 'Pending…'}</div>
               </div>
 
-              
+              {/* Details */}
               <div style={{ display:'flex', flexDirection:'column', gap:0 }}>
                 {[
                   ['👤 Name',      fullName],
@@ -596,7 +601,7 @@ export default function TransferDetail() {
               </div>
             </div>
 
-            
+            {/* Contact card */}
             <div style={{ background:'linear-gradient(135deg,#fff7ed,#ffedd5)', border:'1.5px solid #fed7aa', borderRadius:20, padding:'24px 28px', marginBottom:20 }}>
               <div style={{ fontSize:'.78rem', fontWeight:800, color:'#ea580c', textTransform:'uppercase', letterSpacing:'1px', marginBottom:12 }}>📞 We'll reach you at</div>
               <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
@@ -617,7 +622,7 @@ export default function TransferDetail() {
               </div>
             </div>
 
-            
+            {/* Actions */}
             <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
               <button type="button" onClick={() => navigate(`/${data.slug}/transfers`)}
                 style={{ width:'100%', padding:'16px', background:'linear-gradient(135deg,#f97316,#fb923c)', border:'none', borderRadius:16, fontSize:'.95rem', fontWeight:800, color:'#fff', cursor:'pointer', fontFamily:'inherit', boxShadow:'0 6px 20px rgba(249,115,22,.35)' }}>
@@ -633,7 +638,7 @@ export default function TransferDetail() {
         </div>
       )}
 
-      
+      {/* ── HERO ─────────────────────────────────────────────── */}
       <section className="td2-hero">
         <img className="td2-hero-img" src={raw.image} alt={raw.title} />
         <div className="td2-hero-grad" />
@@ -658,15 +663,15 @@ export default function TransferDetail() {
         </div>
       </section>
 
-      
+      {/* ── BODY ─────────────────────────────────────────────── */}
       <div className="td2-wrap">
 
-        
+        {/* ─ FORM ─ */}
         <div className="td2-card">
           <div className="td2-card-title">Book Your Transfer</div>
           <div className="td2-card-sub">Fill in the details below and we'll confirm your booking.</div>
 
-          
+          {/* PERSONAL */}
           <div className="td2-section-hdr">
             <div className="td2-section-hdr-label">👤 Personal Info</div>
             <div className="td2-section-hdr-line" />
@@ -697,7 +702,7 @@ export default function TransferDetail() {
             {errors.email && <span className="td2-err-msg">Required</span>}
           </div>
 
-          
+          {/* TRIP */}
           <div className="td2-section-hdr" style={{marginTop:28}}>
             <div className="td2-section-hdr-label">🗺 Trip Details</div>
             <div className="td2-section-hdr-line" />
@@ -739,7 +744,7 @@ export default function TransferDetail() {
             </div>
           </div>
 
-          
+          {/* VEHICLE */}
           <div className="td2-section-hdr" style={{marginTop:28}}>
             <div className="td2-section-hdr-label">🚘 Vehicle Type</div>
             <div className="td2-section-hdr-line" />
@@ -763,7 +768,7 @@ export default function TransferDetail() {
             })}
           </div>
 
-          
+          {/* PASSENGERS + DATE */}
           <div className="td2-section-hdr" style={{marginTop:28}}>
             <div className="td2-section-hdr-label">👥 Passengers & Date</div>
             <div className="td2-section-hdr-line" />
@@ -771,7 +776,7 @@ export default function TransferDetail() {
 
           <div className="td2-pax-grid">
 
-            
+            {/* Adults */}
             <div className="td2-pax-box">
               <div className="td2-pax-top">
                 <span className="td2-pax-lbl">Adults</span>
@@ -783,7 +788,7 @@ export default function TransferDetail() {
               </div>
             </div>
 
-            
+            {/* Children */}
             <div className="td2-pax-box">
               <div className="td2-kids-top">
                 <span className="td2-pax-lbl">Children</span>
@@ -813,7 +818,7 @@ export default function TransferDetail() {
             {errors.date && <span className="td2-err-msg">Required</span>}
           </div>
 
-          
+          {/* FLIGHT */}
           <div className="td2-section-hdr" style={{marginTop:28}}>
             <div className="td2-section-hdr-label">✈️ Flight Details</div>
             <div className="td2-section-hdr-line" />
@@ -856,7 +861,7 @@ export default function TransferDetail() {
             </select>
           </div>
 
-          
+          {/* PROMO */}
           <div className="td2-section-hdr" style={{marginTop:28}}>
             <div className="td2-section-hdr-label">🏷 Promo Code</div>
             <div className="td2-section-hdr-line" />
@@ -885,10 +890,10 @@ export default function TransferDetail() {
 
         </div>
 
-        
+        {/* ─ SIDEBAR ─ */}
         <div className="td2-side">
 
-          
+          {/* Price Card */}
           <div className="td2-price-card">
             <div className="td2-price-eyebrow">Total Amount</div>
             <div className="td2-price-amount">${pp}<small>/person</small></div>

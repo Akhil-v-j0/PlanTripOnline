@@ -1,4 +1,4 @@
-
+/* ===== Footer (replaces previous footer.css) ===== */
 .footer {
   position: relative;
   margin-top: 90px;
@@ -8,7 +8,7 @@
 }
 .footer *, .footer *::before, .footer *::after { box-sizing: border-box; }
 
-
+/* Mountain silhouette sitting on top edge */
 .footer .footer-mountains {
   position: absolute;
   left: 0;
@@ -27,7 +27,7 @@
   padding: 56px 1.5rem 22px;
 }
 
-
+/* ---------- Grid ---------- */
 .footer .footer-grid {
   display: grid;
   grid-template-columns: 1.6fr .8fr 1fr 1.4fr 1fr;
@@ -45,7 +45,7 @@
   color: #fff;
 }
 
-
+/* ---------- Brand ---------- */
 .footer .company h3 {
   font-size: 1.7rem;
   font-weight: 800;
@@ -62,7 +62,7 @@
   max-width: 260px;
 }
 
-
+/* ---------- Link lists ---------- */
 .footer .links-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
 .footer .links-list a,
 .footer .footer-bottom-links a {
@@ -74,7 +74,7 @@
 .footer .links-list a:hover,
 .footer .footer-bottom-links a:hover { color: #ff9a2e; }
 
-
+/* ---------- Contact ---------- */
 .footer .contact-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
 .footer .contact-item { display: flex; align-items: center; gap: 12px; }
 .footer .contact-icon {
@@ -94,7 +94,7 @@
 }
 .footer .contact-link:hover { color: #ff9a2e; }
 
-
+/* ---------- Social ---------- */
 .footer .social-links { display: flex; gap: 10px; flex-wrap: wrap; }
 .footer .social-link {
   width: 38px; height: 38px;
@@ -113,7 +113,7 @@
   transform: translateY(-2px);
 }
 
-
+/* ---------- Bottom bar ---------- */
 .footer .footer-bottom { margin-top: 38px; border-top: 1px solid rgba(255,255,255,.12); padding-top: 18px; }
 .footer .footer-bottom-content {
   display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
@@ -123,7 +123,7 @@
 .footer .footer-bottom-links a { font-size: .85rem; }
 .footer .separator { color: rgba(255,255,255,.55); }
 
-
+/* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
   .footer .footer-grid { grid-template-columns: repeat(2, 1fr); row-gap: 34px; }
   .footer .footer-section { padding: 0; border-left: none !important; }

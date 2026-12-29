@@ -3,7 +3,7 @@ import { useOutletContext, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useCurrency } from '../../context/CurrencyContext';
 
-
+/* ───────── Inline SVG icons ───────── */
 const Svg = ({ children, size = 20, fill = 'none', stroke = 'currentColor', sw = 1.8, ...rest }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke={stroke}
        strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...rest}>
@@ -104,14 +104,14 @@ export default function Transfers() {
         .tf-page { background:#f8fafc; min-height:100vh; font-family:'Inter',system-ui,sans-serif; color:#0f172a; }
         .tf-page h1, .tf-card-title, .tf-price { font-family:'Montserrat','Inter',sans-serif; }
 
-        
+        /* ───────── HERO ───────── */
         .tf-hero { position:relative; height:440px; overflow:hidden; background:#0f2a44; }
         .tf-hero-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 45%; }
         .tf-hero-overlay { position:absolute; inset:0;
           background:
             linear-gradient(90deg, rgba(6,18,38,0.6) 0%, rgba(6,18,38,0.25) 50%, rgba(6,18,38,0) 75%),
             linear-gradient(180deg, rgba(6,18,38,0.5) 0%, rgba(6,18,38,0) 30%, rgba(6,18,38,0) 75%, rgba(6,18,38,0.2) 100%); }
-        
+        /* soft curved edge into the page background */
         .tf-hero::after { content:''; position:absolute; left:-6%; right:-6%; bottom:-2px; height:56px; background:#f8fafc; border-radius:50% 50% 0 0 / 100% 100% 0 0; z-index:1; }
 
         .tf-hero-inner { position:absolute; left:0; right:0; bottom:0; z-index:2; max-width:1148px; margin:0 auto; padding:0 24px 120px; }
@@ -120,7 +120,7 @@ export default function Transfers() {
         .tf-hero-sub { font-size:clamp(1rem, 1.7vw, 1.3rem); color:#fff; max-width:560px; line-height:1.5; font-weight:500; margin:0; text-shadow:0 2px 12px rgba(0,0,0,0.35); }
         .tf-hero-swoosh { display:block; margin:14px 0 0 60px; width:110px; height:14px; }
 
-        
+        /* ───────── FEATURES ───────── */
         .tf-wrap { max-width:1148px; margin:0 auto; padding:0 24px; }
         .tf-features-wrap { position:relative; z-index:10; margin-top:-86px; }
         .tf-features { background:#fff; border-radius:22px; padding:20px 12px; box-shadow:0 12px 36px rgba(15,23,42,0.12); display:grid; grid-template-columns:repeat(4, 1fr); }
@@ -130,7 +130,7 @@ export default function Transfers() {
         .tf-feat-text strong { display:block; font-size:0.95rem; font-weight:700; color:#0b1220; margin-bottom:2px; }
         .tf-feat-text span { font-size:0.8rem; color:#64748b; font-weight:500; }
 
-        
+        /* ───────── SEARCH ───────── */
         .tf-search-wrap { margin-top:26px; }
         .tf-search { background:#fff; border-radius:16px; padding:0 26px; height:56px; box-shadow:0 4px 20px rgba(15,23,42,0.07); display:flex; align-items:center; gap:14px; border:2px solid transparent; transition:border-color .2s, box-shadow .2s; }
         .tf-search:focus-within { border-color:#f97316; box-shadow:0 4px 20px rgba(249,115,22,0.15); }
@@ -139,7 +139,7 @@ export default function Transfers() {
         .tf-count { font-size:0.9rem; color:#475569; white-space:nowrap; border-left:1px solid #e2e8f0; padding-left:16px; height:26px; display:flex; align-items:center; }
         .tf-count b { color:#0b1220; font-weight:700; margin-right:4px; }
 
-        
+        /* ───────── GRID ───────── */
         .tf-grid-section { max-width:1196px; margin:34px auto 90px; padding:0 24px; }
         .tf-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; align-items:stretch; }
 
@@ -172,13 +172,13 @@ export default function Transfers() {
         .tf-book:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(249,115,22,0.45); }
         .tf-book:focus-visible { outline:3px solid #fdba74; outline-offset:2px; }
 
-        
+        /* Empty state */
         .tf-empty { text-align:center; padding:70px 24px; }
         .tf-empty h3 { font-family:'Montserrat','Inter',sans-serif; font-size:1.4rem; font-weight:800; margin:0 0 8px; }
         .tf-empty p { color:#64748b; margin:0 0 22px; }
         .tf-empty button { background:linear-gradient(135deg,#f97316,#fb923c); color:#fff; padding:12px 28px; border-radius:50px; border:none; font-family:inherit; font-size:0.9rem; font-weight:600; cursor:pointer; }
 
-        
+        /* ───────── RESPONSIVE ───────── */
         @media (max-width:1024px) {
           .tf-grid { grid-template-columns:repeat(2, 1fr); }
           .tf-features { grid-template-columns:repeat(2, 1fr); row-gap:14px; }
@@ -202,7 +202,7 @@ export default function Transfers() {
         }
       `}</style>
 
-      
+      {/* ───────── HERO ───────── */}
       <section className="tf-hero">
         <img className="tf-hero-img" src={heroImage} alt={`${data.name} Transfers`} />
         <div className="tf-hero-overlay" />
@@ -219,7 +219,7 @@ export default function Transfers() {
         </div>
       </section>
 
-      
+      {/* ───────── FEATURES ───────── */}
       <div className="tf-wrap tf-features-wrap">
         <div className="tf-features">
           {FEATURES.map(({ Icon, title, sub }) => (
@@ -234,7 +234,7 @@ export default function Transfers() {
         </div>
       </div>
 
-      
+      {/* ───────── SEARCH ───────── */}
       <div className="tf-wrap tf-search-wrap">
         <div className="tf-search" role="search">
           <SearchIcon />
@@ -251,7 +251,7 @@ export default function Transfers() {
         </div>
       </div>
 
-      
+      {/* ───────── GRID ───────── */}
       <div className="tf-grid-section">
         {count > 0 ? (
           <div className="tf-grid">
